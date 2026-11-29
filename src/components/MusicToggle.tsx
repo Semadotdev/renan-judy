@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Volume2, VolumeX } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
@@ -7,6 +7,40 @@ export default function MusicToggle() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [available, setAvailable] = useState(true);
   const audioRef = useRef<HTMLAudioElement>(null);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const stopTrying = () => {
+      document.removeEventListener('pointerdown', onFirstInteraction);
+      document.removeEventListener('keydown', onFirstInteraction);
+    };
+
+    const start = () => {
+      audio
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+          stopTrying();
+        })
+        .catch(() => setIsPlaying(false));
+    };
+
+    function onFirstInteraction() {
+      stopTrying();
+      start();
+    }
+
+    start();
+    document.addEventListener('pointerdown', onFirstInteraction);
+    document.addEventListener('keydown', onFirstInteraction);
+
+    return () => {
+      document.removeEventListener('pointerdown', onFirstInteraction);
+      document.removeEventListener('keydown', onFirstInteraction);
+    };
+  }, []);
 
   if (!weddingConfig.music.enabled || !available) return null;
 

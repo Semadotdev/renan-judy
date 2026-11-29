@@ -2,4 +2,4 @@
 
 The background music is `background-music.mp3` — "Ikaw at Ako" by Johnoy Danao.
 
-The music toggle starts playback only after a visitor clicks it, and the track loops while enabled.
+The music starts automatically when the browser allows it; otherwise it starts on the first tap or click. The toggle still pauses and resumes the looping track.

@@ -46,7 +46,7 @@ npm install
 
 3. Background music
    - The track lives at `public/audio/background-music.mp3` ("Ikaw at Ako" by Johnoy Danao)
-   - See `public/audio/README.md` for details; the toggle starts playback only after a click
+   - See `public/audio/README.md` for details; music starts automatically or on the first interaction if autoplay is blocked
 
 4. Start the development server
 ```bash
