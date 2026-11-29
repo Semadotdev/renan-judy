@@ -1,8 +1,9 @@
 # Themed Email Templates
 
-RSVP replies and Wishes postcards are sent with EmailJS through the REST endpoint used in
-`src/lib/emailSubmit.ts`. EmailJS stores the recipient and HTML template in its dashboard; the app
-only sends the public key, service ID, template ID, and template parameters.
+RSVP replies and private Wishes postcards are sent with EmailJS through the REST endpoint used in
+`src/lib/emailSubmit.ts`. Public wishes go only to Firestore. EmailJS stores the recipient and HTML
+template in its dashboard; the app only sends the public key, service ID, template ID, and template
+parameters.
 
 ## EmailJS setup
 
@@ -10,7 +11,7 @@ only sends the public key, service ID, template ID, and template parameters.
 2. Copy the **Service ID**.
 3. Create two templates under **Email Templates**:
    - `rsvp` — paste the RSVP HTML below; set **To Email** to `jiroluismanalo24@gmail.com`.
-   - `wishes` — paste the Wishes HTML below; set **To Email** to `jiroluismanalo24@gmail.com`.
+   - `wishes` — paste the Wishes HTML below; set **To Email** to `jiroluismanalo24@gmail.com` and **Subject** to `Private wish from {{name}} — {{from}}`.
 4. Copy each **Template ID**.
 5. Copy the **Public Key** from **Account → API Keys**.
 6. Copy `.env.example` to `.env.local` and fill in all four `VITE_EMAILJS_*` values.

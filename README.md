@@ -10,7 +10,7 @@ A complete premium animated wedding invitation website for Judy Castillo and Ren
 - **All Wedding Sections** - Prologue, hero invitation, our story, countdown, celebration, event details, wedding party, theme overview, dress code, travel notes and accommodation, celebratory gifts, RSVP, wishes wall, FAQ, and closing scene
 - **Chapter Navigation** - Desktop progress rail and a compact mobile chapter bar that track the scroll position
 - **RSVP Form** - Two-step validated form emailed to the couple via EmailJS, with localStorage backup
-- **Guestbook** - A shared wishes wall stored in Firestore and emailed to the couple via EmailJS
+- **Guestbook** - Public wishes go to a shared Firestore wall; private wishes go to the couple by email
 - **Music Toggle** - Optional royalty-free background music with user-controlled playback
 - **Responsive & Accessible** - Mobile-first design, keyboard navigation, touch friendly, reduced motion support
 - **Ships Animation** - Gentle animated ships throughout the site (replacing butterflies as requested)
@@ -71,7 +71,7 @@ Fields left as `null` or empty render designed "to be announced" placeholders in
 
 ## Email Delivery
 
-RSVP replies and guestbook postcards are sent with [EmailJS](https://www.emailjs.com/) using two themed HTML templates in `docs/EMAIL_TEMPLATES.md`. The recipient configured in EmailJS is `jiroluismanalo24@gmail.com`.
+RSVP replies and private wishes are sent with [EmailJS](https://www.emailjs.com/) using two themed HTML templates in `docs/EMAIL_TEMPLATES.md`. The recipient configured in EmailJS is `jiroluismanalo24@gmail.com`.
 
 Copy `.env.example` to `.env.local` and set `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_RSVP_TEMPLATE_ID`, and `VITE_EMAILJS_WISHES_TEMPLATE_ID`. The public key and IDs are safe to ship in the client bundle; EmailJS rate-limits sends (free tier is 1 request per second).
 
@@ -79,7 +79,7 @@ EmailJS requires the Gmail service to be verified once through the dashboard. Un
 
 ## Shared Wish Wall
 
-Wishes are stored in the Firestore collection `wedding_wishes` and appear on every device. See `docs/FIREBASE_SETUP.md` for the web config and security rules. Old postcards saved in `localStorage` are no longer displayed.
+Guests choose where each wish goes: public wishes are stored in the Firestore collection `wedding_wishes` and appear on every device; private wishes go only to the couple by email. See `docs/FIREBASE_SETUP.md` for the web config and security rules. Old postcards saved in `localStorage` are no longer displayed.
 
 ## Quality Checks
 

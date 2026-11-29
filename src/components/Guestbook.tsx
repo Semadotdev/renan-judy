@@ -15,6 +15,8 @@ import { wishWallDb } from '../lib/firebase';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
+type WishVisibility = 'public' | 'private';
+
 interface GuestbookEntry {
   id: string;
   name: string;
@@ -37,7 +39,9 @@ export default function Guestbook() {
     name: '',
     message: '',
     location: '',
+    visibility: 'public' as WishVisibility,
   });
+  const [submittedVisibility, setSubmittedVisibility] = useState<WishVisibility>('public');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'submitted'>('idle');
   const [error, setError] = useState('');
   const [submitError, setSubmitError] = useState('');
@@ -82,6 +86,7 @@ export default function Guestbook() {
     setError('');
     setSubmitError('');
     setStatus('submitting');
+    setSubmittedVisibility(form.visibility);
 
     const wish = {
       name: form.name.trim(),
@@ -91,22 +96,30 @@ export default function Guestbook() {
     };
 
     try {
-      await sendEmailSubmission({
-        template: 'wishes',
-        subject: `New postcard — ${wish.name}`,
-        fields: {
-          name: wish.name,
-          from: wish.location || '—',
-          postcard: wish.message,
-          submitted_at: wish.submittedAt,
-        },
-      });
+      if (form.visibility === 'public') {
+        if (!wishWallDb) {
+          throw new Error('The wish wall is not available yet. Please try again.');
+        }
 
-      if (wishWallDb) {
-        await addDoc(collection(wishWallDb, 'wedding_wishes'), wish);
+        await addDoc(collection(wishWallDb, 'wedding_wishes'), {
+          ...wish,
+          visibility: 'public',
+        });
+      } else {
+        await sendEmailSubmission({
+          template: 'wishes',
+          subject: `Private wish — ${wish.name}`,
+          fields: {
+            name: wish.name,
+            from: wish.location || '—',
+            postcard: wish.message,
+            submitted_at: wish.submittedAt,
+            visibility: 'Private',
+          },
+        });
       }
 
-      setForm({ name: '', message: '', location: '' });
+      setForm({ name: '', message: '', location: '', visibility: 'public' });
       setStatus('submitted');
 
       window.setTimeout(() => setStatus('idle'), 3800);
@@ -119,6 +132,8 @@ export default function Guestbook() {
       setStatus('idle');
     }
   };
+
+  const activeVisibility = status === 'submitted' ? submittedVisibility : form.visibility;
 
   const mailtoHref = `mailto:${weddingConfig.submissions.email}?subject=${encodeURIComponent(
     `Postcard — ${form.name.trim() || 'Guest'}`,
@@ -193,6 +208,54 @@ export default function Guestbook() {
                 </label>
               </div>
 
+              <fieldset className="mt-5">
+                <legend className="font-sans text-[0.56rem] uppercase tracking-[0.22em] text-oat/45">
+                  Where should this go?
+                </legend>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {(
+                    [
+                      {
+                        value: 'public' as const,
+                        label: 'On the wall',
+                        help: 'Shared with everyone on the wish wall.',
+                      },
+                      {
+                        value: 'private' as const,
+                        label: 'Just to Judy & Renan',
+                        help: 'Only the couple receives it by email.',
+                      },
+                    ]
+                  ).map((option) => (
+                    <label
+                      key={option.value}
+                      className={`cursor-pointer border px-4 py-3 transition-colors focus-within:ring-1 focus-within:ring-taupe/60 ${
+                        form.visibility === option.value
+                          ? 'border-taupe/70 bg-oat/5'
+                          : 'border-taupe/25 hover:border-taupe/45'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="wish-visibility"
+                        value={option.value}
+                        checked={form.visibility === option.value}
+                        onChange={() =>
+                          setForm((current) => ({ ...current, visibility: option.value }))
+                        }
+                        className="sr-only"
+                      />
+                      <span className="block font-sans text-[0.58rem] uppercase tracking-[0.18em] text-milk/85">
+                        {option.label}
+                      </span>
+                      <span className="mt-1.5 block font-body text-sm italic leading-snug text-oat/45">
+                        {option.help}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
               {error && (
                 <p className="mt-4 font-body text-sm leading-relaxed text-oat/60">{error}</p>
               )}
@@ -219,14 +282,18 @@ export default function Guestbook() {
                   {status === 'submitting'
                     ? 'Sealing the postcard...'
                     : status === 'submitted'
-                      ? 'Postcard received'
+                      ? activeVisibility === 'public'
+                        ? 'Postcard pinned to the wall'
+                        : 'Postcard sent to the couple'
                       : 'Send your wish'}
                 </span>
                 <PenLine size={14} strokeWidth={1.5} />
               </button>
 
               <p className="mt-5 font-sans text-[0.54rem] uppercase tracking-[0.18em] text-oat/35">
-                Your postcard joins the wall and is also sent to the couple.
+                {activeVisibility === 'public'
+                  ? 'Your postcard joins the wall for everyone to read.'
+                  : 'Your postcard goes only to Judy & Renan by email.'}
               </p>
             </form>
           </Reveal>

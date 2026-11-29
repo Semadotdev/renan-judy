@@ -34,8 +34,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /wedding_wishes/{wish} {
       allow read: if true;
-      allow create: if request.resource.data.keys().hasAll(['name', 'message', 'location', 'submittedAt'])
-        && request.resource.data.keys().hasOnly(['name', 'message', 'location', 'submittedAt'])
+      allow create: if request.resource.data.keys().hasAll(['name', 'message', 'location', 'submittedAt', 'visibility'])
+        && request.resource.data.keys().hasOnly(['name', 'message', 'location', 'submittedAt', 'visibility'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 80
@@ -44,14 +44,15 @@ service cloud.firestore {
         && request.resource.data.message.size() <= 1000
         && request.resource.data.location is string
         && request.resource.data.location.size() <= 80
-        && request.resource.data.submittedAt is string;
+        && request.resource.data.submittedAt is string
+        && request.resource.data.visibility == 'public';
       allow update, delete: if false;
     }
   }
 }
 ```
 
-Anyone with the link can leave a wish and read the wall, but nobody can edit or delete existing wishes from the site.
+Only public wishes are stored; private wishes go to email instead. Anyone with the link can read the wall, but nobody can edit or delete existing wishes from the site.
 
 ## 4. Existing test postcards
 
