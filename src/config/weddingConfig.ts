@@ -129,7 +129,7 @@ export interface WeddingConfig {
   };
 }
 
-const replyEmail = 'jiroluismanalo24@gmail.com';
+const replyEmail = 'renan.judyy@gmail.com';
 
 export const weddingConfig: WeddingConfig = {
   couple: {
