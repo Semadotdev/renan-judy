@@ -189,7 +189,7 @@ export const weddingConfig: WeddingConfig = {
   weddingParty: [
     {
       title: 'Parents of the Bride',
-      members: [{ titles: ['Mrs.'], name: 'Neneth Castillo' }],
+      members: [{ titles: ['Mr.', 'Mrs.'], name: 'Epifanio Castillo & Neneth Castillo' }],
     },
     {
       title: 'Parents of the Groom',
@@ -205,33 +205,40 @@ export const weddingConfig: WeddingConfig = {
         { titles: ['Mr.', 'Mrs.'], name: 'John Lou Datinggaling & Marilyn Datinggaling' },
         { titles: ['Mr.', 'Mrs.'], name: 'Roberto Dipasupil & Victoria Dipasupil' },
         { titles: ['Mr.', 'Mrs.'], name: 'Fernando De Jesus & Lea De Jesus' },
-        { titles: ['Mr.', 'Mrs.'], name: 'Jonathan Metrillo & Luningning Metrillo' },
+        { titles: ['Mr.', 'Mrs.'], name: 'Jonathan Metrillo & Luniningning Metrillo' },
       ],
     },
     {
       title: 'Best Man & Matron of Honor',
       members: [
         { role: 'Best Man', titles: ['Mr.'], name: 'Renz Kimlee Adame' },
-        { role: 'Matron of Honor', titles: ['Mrs.'], name: 'Lady Ann Nabablit' },
+        { role: 'Matron of Honor', titles: ['Mrs.'], name: 'Lady Ann Nababblit' },
+      ],
+    },
+    {
+      title: 'Groomsman & Bridesmaid',
+      members: [
+        { role: 'Groomsman', titles: ['Mr.'], name: 'John Louie Baterna' },
+        { role: 'Bridesmaid', titles: ['Ms.'], name: 'Leslie Laulhati' },
       ],
     },
     {
       title: 'Secondary Sponsors',
       members: [
-        { role: 'Veil', titles: ['Mr.', 'Mrs.'], name: 'Jerald Dotimas & Angelica Bianea Aringo' },
-        { role: 'Cord', titles: ['Mr.', 'Mrs.'], name: 'Christian Castillo & Joriebel Silang' },
-        { role: 'Candle', titles: ['Mr.', 'Mrs.'], name: 'March Andriel Silang & Gale Anne Celis' },
-        { role: 'Candle', titles: ['Mr.', 'Mrs.'], name: 'John Lester Baterna & Brianna Essense Robles' },
-        { role: 'Coin Bearer', titles: ['Mr.', 'Mrs.'], name: 'John Gabriel Gutierrez & Khyra Jean Fandino' },
-        { role: 'Bible Bearer', titles: ['Mr.', 'Mrs.'], name: 'Sky Kristoff Castillo & Sofia Mori Castillo' },
-        { role: 'Ring Bearer', titles: ['Mr.', 'Mrs.'], name: 'Francis Silang & Khaylenn Espiritu' },
+        { role: 'Veil', titles: ['Mr.', 'Mrs.'], name: 'Jerald Dotimas & Karla Espiritu' },
+        { role: 'Cord', titles: ['Mr.', 'Mrs.'], name: 'Christian Castillo & Joriebiel Silang' },
+        { role: 'Candle', titles: ['Mr.', 'Mrs.'], name: 'March Andrei Silang & Gale Anne Celis' },
+        { role: 'Candle', titles: ['Mr.', 'Mrs.'], name: 'John Lester Baterna & Brianna Esmerose Robles' },
+        { role: 'Coin Bearer', name: 'John Gabriel Gutierrez & Khyra Jean Fandiño' },
+        { role: 'Bible Bearer', name: 'Sky Kristoff Castillo & Sofia Mori Castillo' },
+        { role: 'Ring Bearer', name: 'Francis Silang & Princess Khaylenn Espiritu' },
       ],
     },
     {
       title: 'Flower Escort & Flower Girl',
       members: [
         { role: 'Flower Escort', titles: ['Mr.'], name: 'Kelzy Fandiño' },
-        { role: 'Flower Girl', titles: ['Ms.'], name: 'Avery Castillo' },
+        { role: 'Flower Girl', titles: ['Ms.'], name: 'Atasha Avery Castillo' },
       ],
     },
   ],
