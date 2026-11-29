@@ -8,6 +8,7 @@ import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
 type Attending = 'yes' | 'no' | '';
+type Step = 'details' | 'guests' | 'note';
 
 interface RSVPData {
   name: string;
@@ -32,7 +33,7 @@ export default function RSVPForm() {
     message: '',
   });
   const [errors, setErrors] = useState<RSVPErrors>({});
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState<Step>('details');
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
@@ -50,15 +51,19 @@ export default function RSVPForm() {
     ].join('\n'),
   )}`;
 
-  const validateStep = (index: number): boolean => {
+  const steps: Step[] =
+    formData.attending === 'yes' ? ['details', 'guests', 'note'] : ['details', 'note'];
+  const stepIndex = steps.indexOf(step);
+
+  const validateStep = (current: Step): boolean => {
     const nextErrors: RSVPErrors = {};
 
-    if (index === 0) {
+    if (current === 'details') {
       if (!formData.name.trim()) nextErrors.name = 'Please share your name.';
       if (!formData.attending) nextErrors.attending = 'Please confirm your attendance.';
     }
 
-    if (index === 1 && formData.attending === 'yes' && formData.guests < 1) {
+    if (current === 'guests' && formData.guests < 1) {
       nextErrors.guests = 'At least one guest is required.';
     }
 
@@ -67,20 +72,21 @@ export default function RSVPForm() {
   };
 
   const goNext = () => {
-    if (validateStep(step)) {
-      setStep((current) => Math.min(current + 1, 1));
-    }
+    if (!validateStep(step)) return;
+    const next = steps[stepIndex + 1];
+    if (next) setStep(next);
   };
 
   const goBack = () => {
     setErrors({});
-    setStep((current) => Math.max(current - 1, 0));
+    const previous = steps[stepIndex - 1];
+    if (previous) setStep(previous);
   };
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
 
-    if (!validateStep(1)) return;
+    if (!validateStep('details') || !validateStep('guests')) return;
 
     setIsSubmitting(true);
     setSubmitError('');
@@ -144,20 +150,25 @@ export default function RSVPForm() {
             <div className="night-panel flex h-full flex-col justify-between border border-taupe/25 p-7 text-milk sm:p-9">
               <div>
                 <p className="eyebrow text-taupe">Your response</p>
-                <p className="mt-5 font-script text-5xl leading-none text-milk">Judy &amp; Renan</p>
+                <p className="mt-5 font-script italic text-3xl leading-tight text-milk sm:text-4xl">
+                  {weddingConfig.couple.person1}
+                  <span className="mx-2 font-display not-italic text-taupe">&amp;</span>
+                  <span className="block">{weddingConfig.couple.person2}</span>
+                </p>
                 <p className="mt-5 max-w-sm font-body text-lg leading-relaxed text-oat/65">
-                  {weddingConfig.rsvp.deadline
-                    ? `Please reply by ${formatWeddingDate(weddingConfig.rsvp.deadline)}.`
-                    : 'Please reply as soon as you can so we can prepare your place at the table.'}
+                  Please reply as soon as you can so we can prepare your place at the table.
                 </p>
               </div>
 
               <div className="mt-10 space-y-4 border-t border-taupe/25 pt-6">
                 <div className="flex items-center gap-3 text-oat/60">
                   <Mail size={15} strokeWidth={1.4} className="text-taupe" />
-                  <p className="font-body text-base">
-                    Your response is sent privately to the couple.
-                  </p>
+                  <a
+                    href={`mailto:${weddingConfig.submissions.email}`}
+                    className="font-body text-base underline decoration-taupe/50 underline-offset-4 transition-colors hover:text-milk"
+                  >
+                    {weddingConfig.submissions.email}
+                  </a>
                 </div>
                 <div className="flex items-center gap-3 text-oat/60">
                   <Check size={15} strokeWidth={1.4} className="text-taupe" />
@@ -202,7 +213,7 @@ export default function RSVPForm() {
                       type="button"
                       onClick={() => {
                         setSubmitted(false);
-                        setStep(0);
+                        setStep('details');
                         setSubmitError('');
                       }}
                       className="mt-8 font-sans text-[0.6rem] uppercase tracking-[0.22em] text-mocha/60 underline decoration-taupe/50 underline-offset-8 transition-colors hover:text-charcoal"
@@ -224,20 +235,20 @@ export default function RSVPForm() {
                     <div className="flex items-center justify-between">
                       <p className="eyebrow text-mocha/55">Reply card</p>
                       <div className="flex items-center gap-2">
-                        {[0, 1].map((index) => (
+                        {steps.map((item) => (
                           <span
-                            key={index}
-                            className={`h-1.5 w-1.5 rounded-full ${step === index ? 'bg-taupe' : 'bg-mocha/20'}`}
+                            key={item}
+                            className={`h-1.5 w-1.5 rounded-full ${step === item ? 'bg-taupe' : 'bg-mocha/20'}`}
                           />
                         ))}
                         <span className="ml-2 font-sans text-[0.54rem] uppercase tracking-[0.18em] text-mocha/40">
-                          {step + 1} / 2
+                          {stepIndex + 1} / {steps.length}
                         </span>
                       </div>
                     </div>
 
                     <AnimatePresence mode="wait" initial={false}>
-                      {step === 0 ? (
+                      {step === 'details' ? (
                         <motion.div
                           key="step-one"
                           initial={{ opacity: 0, x: 18 }}
@@ -307,9 +318,9 @@ export default function RSVPForm() {
                             )}
                           </fieldset>
                         </motion.div>
-                      ) : (
+                      ) : step === 'guests' ? (
                         <motion.div
-                          key="step-two"
+                          key="guests"
                           initial={{ opacity: 0, x: 18 }}
                           animate={{ opacity: 1, x: 0 }}
                           exit={{ opacity: 0, x: -18 }}
@@ -323,36 +334,50 @@ export default function RSVPForm() {
                             <p className="mt-1 font-body text-lg text-charcoal">{formData.name}</p>
                           </div>
 
-                          {formData.attending === 'yes' && (
-                            <label className="block">
-                              <span className="font-sans text-[0.58rem] uppercase tracking-[0.22em] text-mocha/60">
-                                Number of guests
+                          <label className="block">
+                            <span className="font-sans text-[0.58rem] uppercase tracking-[0.22em] text-mocha/60">
+                              Number of guests joining you
+                            </span>
+                            <input
+                              type="number"
+                              min={1}
+                              max={10}
+                              value={formData.guests}
+                              onChange={(event) =>
+                                setFormData({
+                                  ...formData,
+                                  guests: Math.max(1, Number(event.target.value) || 1),
+                                })
+                              }
+                              className="mt-2 field"
+                              aria-invalid={Boolean(errors.guests)}
+                              aria-describedby={errors.guests ? 'rsvp-guests-error' : undefined}
+                            />
+                            {errors.guests && (
+                              <span
+                                id="rsvp-guests-error"
+                                className="mt-2 block font-body text-sm italic text-mocha"
+                              >
+                                {errors.guests}
                               </span>
-                              <input
-                                type="number"
-                                min={1}
-                                max={10}
-                                value={formData.guests}
-                                onChange={(event) =>
-                                  setFormData({
-                                    ...formData,
-                                    guests: Math.max(1, Number(event.target.value) || 1),
-                                  })
-                                }
-                                className="mt-2 field"
-                                aria-invalid={Boolean(errors.guests)}
-                                aria-describedby={errors.guests ? 'rsvp-guests-error' : undefined}
-                              />
-                              {errors.guests && (
-                                <span
-                                  id="rsvp-guests-error"
-                                  className="mt-2 block font-body text-sm italic text-mocha"
-                                >
-                                  {errors.guests}
-                                </span>
-                              )}
-                            </label>
-                          )}
+                            )}
+                          </label>
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          key="note"
+                          initial={{ opacity: 0, x: 18 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -18 }}
+                          transition={{ duration: 0.35 }}
+                          className="mt-7 space-y-6"
+                        >
+                          <div className="border border-mocha/15 bg-oat/30 px-4 py-3">
+                            <p className="font-sans text-[0.54rem] uppercase tracking-[0.18em] text-mocha/45">
+                              Replying as
+                            </p>
+                            <p className="mt-1 font-body text-lg text-charcoal">{formData.name}</p>
+                          </div>
 
                           <label className="block">
                             <span className="font-sans text-[0.58rem] uppercase tracking-[0.22em] text-mocha/60">
@@ -371,7 +396,7 @@ export default function RSVPForm() {
                     </AnimatePresence>
 
                     <div className="mt-8 flex items-center justify-between gap-4">
-                      {step > 0 ? (
+                      {stepIndex > 0 ? (
                         <button
                           type="button"
                           onClick={goBack}
@@ -383,7 +408,7 @@ export default function RSVPForm() {
                         <span />
                       )}
 
-                      {step === 0 ? (
+                      {stepIndex < steps.length - 1 ? (
                         <button
                           type="button"
                           onClick={(event) => {

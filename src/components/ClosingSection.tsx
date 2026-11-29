@@ -27,13 +27,14 @@ export default function ClosingSection() {
             {weddingConfig.closing.body}
           </p>
           <div className="mx-auto mt-8 h-px w-24 bg-taupe/50" />
-          <p className="mt-6 font-script text-5xl leading-none text-oat sm:text-7xl">
-            Judy &amp; Renan
+          <p className="mt-6 font-script italic text-3xl leading-tight text-oat sm:text-5xl">
+            {weddingConfig.couple.person1}
+            <span className="mx-2 font-display not-italic text-taupe">&amp;</span>
+            <span className="block">{weddingConfig.couple.person2}</span>
           </p>
           <p className="mt-6 font-sans text-[0.62rem] uppercase tracking-[0.32em] text-oat/45">
             {formatWeddingDate(weddingConfig.date)}
           </p>
-          <p className="mt-2 font-body text-lg italic text-oat/45">{weddingConfig.hashtag}</p>
 
           <motion.a
             href="#invitation"
@@ -46,7 +47,9 @@ export default function ClosingSection() {
         </Reveal>
 
         <div className="mt-20 flex flex-col items-center justify-between gap-3 border-t border-milk/10 pt-6 font-sans text-[0.52rem] uppercase tracking-[0.18em] text-milk/25 sm:flex-row">
-          <p>Judy &amp; Renan · A new chapter</p>
+          <p>
+            {weddingConfig.couple.person1} &amp; {weddingConfig.couple.person2} · A new chapter
+          </p>
           <p>Made with love</p>
         </div>
       </div>

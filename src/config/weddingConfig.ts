@@ -32,12 +32,6 @@ export interface WeddingPartyGroup {
   members: WeddingPartyMember[];
 }
 
-export interface GalleryImage {
-  src: string;
-  alt: string;
-  caption: string;
-}
-
 export interface FaqItem {
   question: string;
   answer: string;
@@ -83,19 +77,16 @@ export interface WeddingConfig {
   schedule: ScheduleItem[];
   story: StoryChapter[];
   weddingParty: WeddingPartyGroup[];
-  gallery: GalleryImage[];
   faq: FaqItem[];
   map: {
     query: string | null;
     url: string | null;
     label: string | null;
   };
-  hashtag: string;
   theme: ThemeOverview;
   dressCode: {
     title: string;
     colors: string[];
-    instructions: string;
     note: string;
     formal: string;
     guests: string;
@@ -178,7 +169,7 @@ export const weddingConfig: WeddingConfig = {
     },
     {
       year: '2024',
-      title: 'Hallway Helloes',
+      title: 'Hallway Hello’s',
       body:
         "It started in 2024, with short exchanges of hi's and hello's in the hallway of Unity Hall in Seatrium Subic. Sharing leftover meals, helping with carrying the laundry, and the time she asked him for a little favor — a ride to a pickup stop on her way to Manila. They were nothing more than ordinary moments back then, never knowing they would someday become fond memories of how our story unfolded.",
     },
@@ -243,7 +234,6 @@ export const weddingConfig: WeddingConfig = {
       ],
     },
   ],
-  gallery: [],
   faq: [
     {
       question: 'Where are the ceremony and reception?',
@@ -253,7 +243,7 @@ export const weddingConfig: WeddingConfig = {
     {
       question: 'What should I wear?',
       answer:
-        'We suggest comfortable elegance in oat, taupe, and mocha. Our Ninongs and Ninangs are invited to wear formal attire — a Barong, Suit, or Formal Dress. Guests may come in semi-formal attire that complements our Modern Minimalist theme.',
+        'We suggest comfortable elegance in oat, taupe, and mocha. Our Ninongs and Ninangs are invited to wear formal attire — a Barong, Suit, or Formal Dress. Guests may come in Smart Casual attire. Please avoid tube, sleeveless, and revealing outfits.',
     },
     {
       question: 'Can I bring a guest?',
@@ -263,7 +253,7 @@ export const weddingConfig: WeddingConfig = {
     {
       question: 'When should I reply?',
       answer:
-        'Please send your RSVP as soon as you can. A final reply date will be shared here once it is set.',
+        'Please send your RSVP as soon as you can to renan.judyy@gmail.com.',
     },
     {
       question: 'Where can I stay?',
@@ -281,28 +271,24 @@ export const weddingConfig: WeddingConfig = {
     url: 'https://maps.app.goo.gl/7A4dJjpQemsBePcb8',
     label: 'Sinturisan, Locloc, Bauan, Batangas',
   },
-  hashtag: '#JudyAndRenan',
   theme: {
     style: ['Modern Minimalist', 'Elegant', 'Timeless'],
     mood: ['Intimate', 'Sophisticated', 'Warm'],
     primaryColors: ['Oat', 'Taupe', 'Mocha'],
-    accentColors: ['Milk', 'Charcoal'],
+    accentColors: [],
     backgroundColors: ['Warm Ivory', 'Almond Beige'],
   },
   dressCode: {
     title: 'Comfortable Elegance',
-    colors: ['#E5DED2', '#A39382', '#685D54', '#FBF7F4', '#232323'],
-    instructions:
-      'We have a suggested dress code to complement our wedding theme, but please know that we do not want you to feel obligated to follow it strictly. Your comfort is just as important to us.',
+    colors: ['#E5DED2', '#A39382', '#685D54'],
     note:
       'We encourage everyone to dress comfortably and elegantly in a way that reflects our Modern Minimalist theme and color palette.',
     formal:
       'For our beloved Ninongs & Ninangs: We would love to see you in formal attire — Barong, Suit, or Formal Dress.',
     guests:
-      'For our dear guests: Semi-formal attire is recommended, keeping in harmony with our wedding theme and color palette.',
+      'For our dear guests: Smart Casual attire is recommended, keeping in harmony with our wedding theme and color palette.',
     palette: 'Oat | Taupe | Mocha',
-    closing:
-      'Above all, please wear what makes you feel comfortable and confident. We look forward to celebrating this special day with you!',
+    closing: 'Please avoid tube, sleeveless, and revealing outfits.',
   },
   travel: {
     intro:
@@ -374,7 +360,7 @@ export const weddingConfig: WeddingConfig = {
       'We hope you’ll stay with us until the very end as we continue the celebration, share laughter, create beautiful memories, and enjoy every special moment together. Your presence makes our day even more meaningful, and we’d love to have you with us throughout the entire celebration.',
   },
   submissions: {
-    email: 'jiroluismanalo24@gmail.com',
+    email: 'renan.judyy@gmail.com',
   },
   rsvp: {
     enabled: true,

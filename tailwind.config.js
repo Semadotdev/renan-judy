@@ -19,7 +19,7 @@ export default {
       fontFamily: {
         display: ['Bodoni Moda', 'Georgia', 'serif'],
         body: ['Cormorant Garamond', 'Georgia', 'serif'],
-        script: ['Great Vibes', 'cursive'],
+        script: ['Cormorant Garamond', 'Georgia', 'serif'],
         sans: ['Jost', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {

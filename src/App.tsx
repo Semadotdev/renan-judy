@@ -8,7 +8,6 @@ import DressCode from './components/DressCode';
 import EnvelopeReveal from './components/EnvelopeReveal';
 import EventDetails from './components/EventDetails';
 import FAQ from './components/FAQ';
-import Gallery from './components/Gallery';
 import Gifts from './components/Gifts';
 import Guestbook from './components/Guestbook';
 import InvitationCard from './components/InvitationCard';
@@ -34,7 +33,6 @@ const CHAPTERS: Chapter[] = [
   { id: 'dress', label: 'Dress Code' },
   { id: 'travel', label: 'Travel' },
   { id: 'gifts', label: 'Gifts' },
-  { id: 'gallery', label: 'Postcards' },
   { id: 'rsvp', label: 'Reply' },
   { id: 'wishes', label: 'Wishes' },
   { id: 'questions', label: 'Questions' },
@@ -127,8 +125,10 @@ function App() {
                         on our special day would mean the world to us.
                       </p>
                       <div className="mx-auto mt-8 h-px w-20 bg-taupe/50" />
-                      <p className="mt-6 font-script text-5xl leading-none text-charcoal sm:text-6xl">
-                        Judy &amp; Renan
+                      <p className="mt-6 font-script italic text-3xl leading-tight text-charcoal sm:text-4xl">
+                        {weddingConfig.couple.person1}
+                        <span className="mx-2 font-display not-italic text-taupe">&amp;</span>
+                        <span className="block">{weddingConfig.couple.person2}</span>
                       </p>
                     </Reveal>
                   </div>
@@ -140,7 +140,6 @@ function App() {
                 <DressCode />
                 <TravelNotes />
                 <Gifts />
-                <Gallery />
                 <RSVPForm />
                 <Guestbook />
                 <FAQ />

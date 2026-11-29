@@ -7,8 +7,6 @@ const SWATCHES: Record<string, string> = {
   Oat: '#E5DED2',
   Taupe: '#A39382',
   Mocha: '#685D54',
-  Milk: '#FBF7F4',
-  Charcoal: '#232323',
   'Warm Ivory': '#F6F0E7',
   'Almond Beige': '#D9C9B6',
 };
@@ -85,7 +83,9 @@ export default function ThemeOverview() {
                 <p className="eyebrow text-mocha/55">The palette</p>
                 <div className="mt-5">
                   <PaletteRow label="Primary colors" colors={theme.primaryColors} />
-                  <PaletteRow label="Accent" colors={theme.accentColors} />
+                  {theme.accentColors.length > 0 && (
+                    <PaletteRow label="Accent" colors={theme.accentColors} />
+                  )}
                   <PaletteRow label="Background" colors={theme.backgroundColors} />
                 </div>
               </div>

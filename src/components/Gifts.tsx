@@ -33,7 +33,7 @@ export default function Gifts() {
                 {gifts.body}
               </p>
 
-              <p className="mt-8 font-script text-4xl leading-none text-charcoal sm:text-5xl">
+              <p className="mt-8 font-script italic text-4xl leading-none text-charcoal sm:text-5xl">
                 {gifts.thanks}
               </p>
             </div>

@@ -82,7 +82,7 @@ export default function CountdownTimer({ targetDate, timezone }: CountdownTimerP
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <p className="font-script text-5xl text-milk">The celebration has begun</p>
+        <p className="font-script italic text-5xl text-milk">The celebration has begun</p>
         <p className="mt-4 font-body text-xl italic text-oat/65">Thank you for being part of our story.</p>
       </motion.div>
     );

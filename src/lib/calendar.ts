@@ -66,12 +66,12 @@ export function buildWeddingCalendar(): string {
     ...buildEvent(ceremony, {
       uid: `judy-renan-ceremony-${weddingConfig.date}`,
       summary: `${couple} Wedding Ceremony`,
-      description: `Join us for the wedding ceremony of ${weddingConfig.couple.person1} and ${weddingConfig.couple.person2}. ${weddingConfig.hashtag}`,
+      description: `Join us for the wedding ceremony of ${weddingConfig.couple.person1} and ${weddingConfig.couple.person2}.`,
     }),
     ...buildEvent(reception, {
       uid: `judy-renan-reception-${weddingConfig.date}`,
       summary: `${couple} Wedding Reception`,
-      description: `Join us for the wedding reception of ${weddingConfig.couple.person1} and ${weddingConfig.couple.person2}. ${weddingConfig.hashtag}`,
+      description: `Join us for the wedding reception of ${weddingConfig.couple.person1} and ${weddingConfig.couple.person2}.`,
     }),
     'END:VCALENDAR',
   ]

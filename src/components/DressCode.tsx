@@ -3,7 +3,7 @@ import { weddingConfig } from '../config/weddingConfig';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
-const COLOR_NAMES = ['Oat', 'Taupe', 'Mocha', 'Milk', 'Charcoal'];
+const COLOR_NAMES = ['Oat', 'Taupe', 'Mocha'];
 
 export default function DressCode() {
   const { dressCode } = weddingConfig;
@@ -24,9 +24,6 @@ export default function DressCode() {
           <Reveal delay={0.1}>
             <div className="border-t border-taupe/25 pt-7">
               <p className="eyebrow text-taupe">Comfortable elegance</p>
-              <p className="mt-4 max-w-xl font-body text-lg leading-relaxed text-oat/65">
-                {dressCode.instructions}
-              </p>
               <p className="mt-4 max-w-xl font-body text-base italic leading-relaxed text-oat/50">
                 {dressCode.note}
               </p>
@@ -34,7 +31,7 @@ export default function DressCode() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3">
           {dressCode.colors.map((color, index) => (
             <Reveal key={color} delay={index * 0.07}>
               <motion.div

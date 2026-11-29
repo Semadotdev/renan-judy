@@ -46,7 +46,11 @@ export default function WeddingParty() {
                           </p>
                         )}
                         <p className="mt-1 font-display text-xl leading-snug text-charcoal sm:text-2xl">
-                          {member.name}
+                          {member.name.split(' & ').map((part, partIndex) => (
+                            <span key={`${part}-${partIndex}`} className="block">
+                              {partIndex > 0 ? `& ${part}` : part}
+                            </span>
+                          ))}
                         </p>
                       </div>
                     ))}

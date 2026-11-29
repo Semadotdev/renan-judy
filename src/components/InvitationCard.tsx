@@ -1,12 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, CalendarDays, MapPin } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
-import {
-  formatWeddingDate,
-  formatWeddingDay,
-  getFirstName,
-  getWeddingDateParts,
-} from '../lib/date';
+import { formatWeddingDate, formatWeddingDay, getWeddingDateParts } from '../lib/date';
 import ShipAnimation from './ShipAnimation';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -54,16 +49,16 @@ export default function InvitationCard() {
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{ duration: 1.2, delay: 0.35, ease }}
             >
-              <h1 className="font-script text-[clamp(4.6rem,14vw,9.5rem)] leading-[1.15] tracking-[-0.02em] text-milk">
-                {getFirstName(couple.person1)}
+              <h1 className="font-script italic text-[clamp(2.6rem,7.5vw,5.5rem)] leading-[1.15] tracking-[-0.02em] text-milk">
+                {couple.person1}
               </h1>
               <div className="my-1 flex items-center gap-4 pl-2 sm:pl-5">
                 <span className="h-px w-16 bg-taupe/50 sm:w-24" />
                 <span className="font-display text-3xl text-taupe">&amp;</span>
                 <span className="h-px w-16 bg-taupe/50 sm:w-24" />
               </div>
-              <h1 className="font-script text-[clamp(4.6rem,14vw,9.5rem)] leading-[1.15] tracking-[-0.02em] text-milk sm:pl-16">
-                {getFirstName(couple.person2)}
+              <h1 className="font-script italic text-[clamp(2.6rem,7.5vw,5.5rem)] leading-[1.15] tracking-[-0.02em] text-milk sm:pl-16">
+                {couple.person2}
               </h1>
             </motion.div>
 
@@ -110,10 +105,9 @@ export default function InvitationCard() {
               <div className="absolute inset-4 border border-mocha/10" />
               <div className="relative text-center">
                 <p className="eyebrow text-mocha/60">Together with their families</p>
-                <h2 className="mt-5 font-script text-4xl leading-tight text-charcoal sm:text-5xl">
-                  {couple.person1}
-                  <span className="mx-2 font-display text-2xl text-mocha/60">&amp;</span>
-                  {couple.person2}
+                <h2 className="mt-5 font-script italic text-3xl leading-tight text-charcoal sm:text-4xl">
+                  <span className="block">Mr. &amp; Mrs. {couple.person1}</span>
+                  <span className="block">&amp; {couple.person2}</span>
                 </h2>
                 <div className="mx-auto mt-6 h-px w-20 bg-taupe/50" />
 
