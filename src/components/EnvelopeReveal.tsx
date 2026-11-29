@@ -150,7 +150,7 @@ export default function EnvelopeReveal({ onOpen }: EnvelopeRevealProps) {
                   Together with their families
                 </p>
                 <p className="mt-4 font-script italic text-2xl leading-tight text-charcoal sm:text-3xl">
-                  <span className="block">Mr. &amp; Mrs. {couple.person1}</span>
+                  <span className="block">{couple.person1}</span>
                   <span className="block">&amp; {couple.person2}</span>
                 </p>
                 <div className="mx-auto mt-4 h-px w-16 bg-taupe/50" />

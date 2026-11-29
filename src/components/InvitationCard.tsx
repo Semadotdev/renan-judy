@@ -106,7 +106,7 @@ export default function InvitationCard() {
               <div className="relative text-center">
                 <p className="eyebrow text-mocha/60">Together with their families</p>
                 <h2 className="mt-5 font-script italic text-3xl leading-tight text-charcoal sm:text-4xl">
-                  <span className="block">Mr. &amp; Mrs. {couple.person1}</span>
+                  <span className="block">{couple.person1}</span>
                   <span className="block">&amp; {couple.person2}</span>
                 </h2>
                 <div className="mx-auto mt-6 h-px w-20 bg-taupe/50" />
