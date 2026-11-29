@@ -1,8 +1,17 @@
 import { useEffect, useState } from 'react';
+import {
+  addDoc,
+  collection,
+  limit,
+  onSnapshot,
+  orderBy,
+  query,
+} from 'firebase/firestore';
 import { motion } from 'framer-motion';
 import { PenLine } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 import { sendEmailSubmission } from '../lib/emailSubmit';
+import { wishWallDb } from '../lib/firebase';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
@@ -13,8 +22,6 @@ interface GuestbookEntry {
   location: string;
   submittedAt: string;
 }
-
-const STORAGE_KEY = 'wedding_guestbook_v2';
 
 function formatDate(iso: string) {
   return new Intl.DateTimeFormat('en-US', {
@@ -34,16 +41,33 @@ export default function Guestbook() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'submitted'>('idle');
   const [error, setError] = useState('');
   const [submitError, setSubmitError] = useState('');
+  const [wallError, setWallError] = useState('');
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        setEntries(JSON.parse(saved));
-      }
-    } catch (err) {
-      console.warn('Guestbook could not be loaded', err);
-    }
+    if (!wishWallDb) return;
+
+    const wishesQuery = query(
+      collection(wishWallDb, 'wedding_wishes'),
+      orderBy('submittedAt', 'desc'),
+      limit(50),
+    );
+
+    return onSnapshot(
+      wishesQuery,
+      (snapshot) => {
+        setWallError('');
+        setEntries(
+          snapshot.docs.map((doc) => ({
+            id: doc.id,
+            ...(doc.data() as Omit<GuestbookEntry, 'id'>),
+          })),
+        );
+      },
+      (err) => {
+        console.warn('Guestbook could not be loaded', err);
+        setWallError('The wish wall could not be loaded right now.');
+      },
+    );
   }, []);
 
   const handleSubmit = async (event: React.FormEvent) => {
@@ -59,8 +83,7 @@ export default function Guestbook() {
     setSubmitError('');
     setStatus('submitting');
 
-    const entry: GuestbookEntry = {
-      id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+    const wish = {
       name: form.name.trim(),
       message: form.message.trim(),
       location: form.location.trim(),
@@ -69,22 +92,18 @@ export default function Guestbook() {
 
     try {
       await sendEmailSubmission({
-        subject: `New postcard — ${entry.name}`,
+        template: 'wishes',
+        subject: `New postcard — ${wish.name}`,
         fields: {
-          Name: entry.name,
-          From: entry.location || '—',
-          Postcard: entry.message,
-          'Submitted at': entry.submittedAt,
+          name: wish.name,
+          from: wish.location || '—',
+          postcard: wish.message,
+          submitted_at: wish.submittedAt,
         },
       });
 
-      const next = [entry, ...entries].slice(0, 50);
-      setEntries(next);
-
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch (err) {
-        console.warn('Guestbook could not be saved', err);
+      if (wishWallDb) {
+        await addDoc(collection(wishWallDb, 'wedding_wishes'), wish);
       }
 
       setForm({ name: '', message: '', location: '' });
@@ -207,10 +226,16 @@ export default function Guestbook() {
               </button>
 
               <p className="mt-5 font-sans text-[0.54rem] uppercase tracking-[0.18em] text-oat/35">
-                Your postcard is sent privately to the couple.
+                Your postcard joins the wall and is also sent to the couple.
               </p>
             </form>
           </Reveal>
+
+          {wallError && (
+            <p role="alert" className="font-body text-sm leading-relaxed text-oat/60">
+              {wallError}
+            </p>
+          )}
 
           <div className="space-y-4">
             {entries.length === 0 ? (

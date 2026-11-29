@@ -7,10 +7,10 @@ A complete premium animated wedding invitation website for Judy Castillo and Ren
 - **Cinematic Envelope Reveal** - Interactive opening animation with disappearing wax seal, opening flap, sliding invitation card, and animated ships
 - **Elegant Design** - Uses the exact color palette: Milk (#FBF7F4), Oat (#E5DED2), Taupe (#A39382), Mocha (#685D54), Charcoal (#232323)
 - **Live Countdown** - Real-time countdown to December 28, 2026 in Asia/Manila timezone
-- **All Wedding Sections** - Prologue, hero invitation, our story, countdown, celebration, event details, wedding party, theme overview, dress code, travel notes and accommodation, celebratory gifts, postcard gallery, RSVP, guestbook, FAQ, and closing scene
+- **All Wedding Sections** - Prologue, hero invitation, our story, countdown, celebration, event details, wedding party, theme overview, dress code, travel notes and accommodation, celebratory gifts, RSVP, wishes wall, FAQ, and closing scene
 - **Chapter Navigation** - Desktop progress rail and a compact mobile chapter bar that track the scroll position
-- **RSVP Form** - Two-step validated form emailed to the couple via FormSubmit, with localStorage backup
-- **Guestbook** - A wishes wall emailed to the couple via FormSubmit, with localStorage display
+- **RSVP Form** - Two-step validated form emailed to the couple via EmailJS, with localStorage backup
+- **Guestbook** - A shared wishes wall stored in Firestore and emailed to the couple via EmailJS
 - **Music Toggle** - Optional royalty-free background music with user-controlled playback
 - **Responsive & Accessible** - Mobile-first design, keyboard navigation, touch friendly, reduced motion support
 - **Ships Animation** - Gentle animated ships throughout the site (replacing butterflies as requested)
@@ -22,6 +22,7 @@ A complete premium animated wedding invitation website for Judy Castillo and Ren
 - [Tailwind CSS](https://tailwindcss.com/) for styling
 - [Framer Motion](https://www.framer.com/motion/) for animations
 - [Lucide React](https://lucide.dev/) for icons
+- [Firebase](https://firebase.google.com/) Firestore for the shared wishes wall
 
 ## Getting Started
 
@@ -70,17 +71,15 @@ Fields left as `null` or empty render designed "to be announced" placeholders in
 
 ## Email Delivery
 
-RSVP replies and guestbook postcards are sent to the address configured at `weddingConfig.submissions.email` using [FormSubmit](https://formsubmit.co/). The current test recipient is `jiroluismanalo24@gmail.com`.
+RSVP replies and guestbook postcards are sent with [EmailJS](https://www.emailjs.com/) using two themed HTML templates in `docs/EMAIL_TEMPLATES.md`. The recipient configured in EmailJS is `jiroluismanalo24@gmail.com`.
 
-FormSubmit requires one-time activation per recipient:
+Copy `.env.example` to `.env.local` and set `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_RSVP_TEMPLATE_ID`, and `VITE_EMAILJS_WISHES_TEMPLATE_ID`. The public key and IDs are safe to ship in the client bundle; EmailJS rate-limits sends (free tier is 1 request per second).
 
-1. Submit a real RSVP or postcard from the deployed site.
-2. Open the activation email sent to the configured address.
-3. Click the activation link. Until activated, the form shows FormSubmit's error message.
+EmailJS requires the Gmail service to be verified once through the dashboard. Until the service and templates are configured, submissions show a clear error but RSVPs are still saved in `localStorage` as a local backup.
 
-To switch to the launch recipient, update `submissions.email` in `src/config/weddingConfig.ts` and repeat the activation step.
+## Shared Wish Wall
 
-Submissions are also stored in `localStorage` as a local backup, so the guestbook wall still renders entries on the device that created them.
+Wishes are stored in the Firestore collection `wedding_wishes` and appear on every device. See `docs/FIREBASE_SETUP.md` for the web config and security rules. Old postcards saved in `localStorage` are no longer displayed.
 
 ## Quality Checks
 

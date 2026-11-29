@@ -95,13 +95,14 @@ export default function RSVPForm() {
 
     try {
       await sendEmailSubmission({
+        template: 'rsvp',
         subject: `New RSVP — ${formData.name.trim()} (${attendingLabel})`,
         fields: {
-          Name: formData.name.trim(),
-          Attending: attendingLabel,
-          Guests: formData.attending === 'yes' ? formData.guests : 0,
-          Message: formData.message.trim() || '—',
-          'Submitted at': submittedAt,
+          name: formData.name.trim(),
+          attending: attendingLabel,
+          guests: formData.attending === 'yes' ? formData.guests : 0,
+          message: formData.message.trim() || '—',
+          submitted_at: submittedAt,
         },
       });
 

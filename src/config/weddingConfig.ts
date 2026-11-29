@@ -129,6 +129,8 @@ export interface WeddingConfig {
   };
 }
 
+const replyEmail = 'jiroluismanalo24@gmail.com';
+
 export const weddingConfig: WeddingConfig = {
   couple: {
     person1: 'Judy Castillo',
@@ -261,7 +263,7 @@ export const weddingConfig: WeddingConfig = {
     {
       question: 'When should I reply?',
       answer:
-        'Please send your RSVP as soon as you can to renan.judyy@gmail.com.',
+        `Please send your RSVP as soon as you can to ${replyEmail}.`,
     },
     {
       question: 'Where can I stay?',
@@ -368,7 +370,7 @@ export const weddingConfig: WeddingConfig = {
       'We hope you’ll stay with us until the very end as we continue the celebration, share laughter, create beautiful memories, and enjoy every special moment together. Your presence makes our day even more meaningful, and we’d love to have you with us throughout the entire celebration.',
   },
   submissions: {
-    email: 'renan.judyy@gmail.com',
+    email: replyEmail,
   },
   rsvp: {
     enabled: true,
