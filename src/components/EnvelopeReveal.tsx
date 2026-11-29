@@ -106,8 +106,8 @@ export default function EnvelopeReveal({ onOpen }: EnvelopeRevealProps) {
         >
           <p className="eyebrow text-taupe">The wedding of</p>
           <p className="mt-4 font-script italic text-3xl leading-tight text-milk sm:text-4xl">
-            {weddingConfig.couple.person1}
-            <span className="mx-2 font-display not-italic text-taupe">&amp;</span>
+            <span className="block">{weddingConfig.couple.person1}</span>
+            <span className="block font-display not-italic text-taupe">&amp;</span>
             <span className="block">{weddingConfig.couple.person2}</span>
           </p>
           <p className="mt-3 font-sans text-[0.62rem] uppercase tracking-[0.3em] text-oat/55">
@@ -151,7 +151,8 @@ export default function EnvelopeReveal({ onOpen }: EnvelopeRevealProps) {
                 </p>
                 <p className="mt-4 font-script italic text-2xl leading-tight text-charcoal sm:text-3xl">
                   <span className="block">{couple.person1}</span>
-                  <span className="block">&amp; {couple.person2}</span>
+                  <span className="block font-display not-italic text-taupe">&amp;</span>
+                  <span className="block">{couple.person2}</span>
                 </p>
                 <div className="mx-auto mt-4 h-px w-16 bg-taupe/50" />
                 <p className="mt-3 font-sans text-[0.54rem] uppercase tracking-[0.3em] text-mocha/70">

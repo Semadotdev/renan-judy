@@ -45,10 +45,12 @@ export default function WeddingParty() {
                             {member.role}
                           </p>
                         )}
-                        <p className="mt-1 font-display text-xl leading-snug text-charcoal sm:text-2xl">
+                        <p className="mt-1 grid grid-cols-2 gap-x-2 break-words font-display text-base leading-snug text-charcoal sm:text-lg">
                           {member.name.split(' & ').map((part, partIndex) => (
-                            <span key={`${part}-${partIndex}`} className="block">
-                              {partIndex > 0 ? `& ${part}` : part}
+                            <span key={`${part}-${partIndex}`}>
+                              {member.titles?.[partIndex]
+                                ? `${member.titles[partIndex]} ${part}`
+                                : part}
                             </span>
                           ))}
                         </p>
