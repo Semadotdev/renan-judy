@@ -11,7 +11,7 @@ A complete premium animated wedding invitation website for Judy Castillo and Ren
 - **Chapter Navigation** - Desktop progress rail and a compact mobile chapter bar that track the scroll position
 - **RSVP Form** - Two-step validated form emailed to the couple via EmailJS, with localStorage backup
 - **Guestbook** - Public wishes go to a shared Firestore wall; private wishes go to the couple by email
-- **Music Toggle** - Optional royalty-free background music with user-controlled playback
+- **Music Toggle** - Optional background music with user-controlled playback
 - **Responsive & Accessible** - Mobile-first design, keyboard navigation, touch friendly, reduced motion support
 - **Ships Animation** - Gentle animated ships throughout the site (replacing butterflies as requested)
 
@@ -44,9 +44,9 @@ cd renan-judy
 npm install
 ```
 
-3. Add background music (optional)
-   - Place a royalty-free instrumental MP3 file at `public/audio/royalty-free-instrumental.mp3`
-   - See `public/audio/README.md` for recommendations
+3. Background music
+   - The track lives at `public/audio/background-music.mp3` ("Ikaw at Ako" by Johnoy Danao)
+   - See `public/audio/README.md` for details; the toggle starts playback only after a click
 
 4. Start the development server
 ```bash

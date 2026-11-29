@@ -383,6 +383,6 @@ export const weddingConfig: WeddingConfig = {
   },
   music: {
     enabled: true,
-    src: '/audio/royalty-free-instrumental.mp3',
+    src: '/audio/background-music.mp3',
   },
 };
