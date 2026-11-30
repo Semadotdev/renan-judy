@@ -63,7 +63,7 @@ export default function InvitationCard() {
             </motion.div>
 
             <motion.p
-              className="mt-8 max-w-md font-body text-xl leading-relaxed text-oat/75 sm:text-2xl"
+              className="mt-8 max-w-md font-body text-xl leading-relaxed text-oat/90 sm:text-2xl"
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.85, ease }}
@@ -84,7 +84,7 @@ export default function InvitationCard() {
               </a>
               <a
                 href="#rsvp"
-                className="font-sans text-[0.64rem] uppercase tracking-[0.22em] text-oat/60 underline decoration-taupe/50 underline-offset-8 transition-colors hover:text-milk"
+                className="font-sans text-[0.64rem] uppercase tracking-[0.22em] text-oat/85 underline decoration-taupe/50 underline-offset-8 transition-colors hover:text-milk"
               >
                 Reply to the invitation
               </a>
@@ -167,7 +167,7 @@ export default function InvitationCard() {
 
       <motion.a
         href="#story"
-        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-milk/45 transition-colors hover:text-milk sm:flex"
+        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-milk/75 transition-colors hover:text-milk sm:flex"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.8, duration: 1 }}

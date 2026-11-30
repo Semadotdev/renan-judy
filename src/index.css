@@ -71,6 +71,10 @@
     @apply font-sans text-[0.64rem] font-medium uppercase tracking-cinema sm:text-[0.7rem];
   }
 
+  .chapter-copy {
+    @apply font-body text-pretty leading-relaxed;
+  }
+
   .cinematic-link {
     @apply inline-flex items-center gap-3 border border-taupe/50 px-5 py-3 font-sans text-[0.66rem] uppercase tracking-[0.22em] transition-all duration-500 hover:border-taupe hover:bg-taupe/10;
   }

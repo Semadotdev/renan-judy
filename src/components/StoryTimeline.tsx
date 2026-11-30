@@ -44,7 +44,7 @@ export default function StoryTimeline() {
                       <h3 className="text-3xl leading-tight text-charcoal sm:text-4xl">
                         {chapter.title}
                       </h3>
-                      <p className="mt-3 max-w-xl text-pretty text-lg leading-relaxed text-mocha">
+                        <p className="chapter-copy mt-3 max-w-xl text-lg text-mocha">
                         {chapter.body}
                       </p>
                     </div>

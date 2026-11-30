@@ -93,7 +93,7 @@ export default function EnvelopeReveal({ onOpen }: EnvelopeRevealProps) {
       <button
         type="button"
         onClick={onOpen}
-        className="absolute right-5 top-6 z-30 font-sans text-[0.58rem] uppercase tracking-[0.24em] text-milk/45 transition-colors hover:text-milk sm:right-8 sm:top-8"
+        className="absolute right-5 top-6 z-30 font-sans text-[0.58rem] uppercase tracking-[0.24em] text-milk/75 transition-colors hover:text-milk sm:right-8 sm:top-8"
       >
         Skip intro
       </button>
@@ -110,7 +110,7 @@ export default function EnvelopeReveal({ onOpen }: EnvelopeRevealProps) {
             <span className="block font-display not-italic text-taupe">&amp;</span>
             <span className="block">{weddingConfig.couple.person2}</span>
           </p>
-          <p className="mt-3 font-sans text-[0.62rem] uppercase tracking-[0.3em] text-oat/55">
+          <p className="mt-3 font-sans text-[0.62rem] uppercase tracking-[0.3em] text-oat/80">
             {formatWeddingDate(weddingConfig.date)}
           </p>
         </motion.div>
@@ -233,7 +233,7 @@ export default function EnvelopeReveal({ onOpen }: EnvelopeRevealProps) {
           >
             Open the invitation
           </button>
-          <p className="mt-4 font-body text-sm italic text-oat/45">
+          <p className="mt-4 font-body text-sm italic text-oat/80">
             A new chapter begins
           </p>
         </motion.div>

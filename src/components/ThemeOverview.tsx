@@ -58,18 +58,18 @@ export default function ThemeOverview() {
           <Reveal>
             <div className="border-t border-taupe/30 pt-7">
               <p className="eyebrow text-mocha/55">Style</p>
-              <p className="mt-4 text-pretty text-3xl leading-tight text-charcoal sm:text-4xl">
+              <p className="mt-4 text-pretty text-3xl leading-tight text-charcoal sm:text-3xl">
                 {theme.style.join(' · ')}
               </p>
 
               <p className="eyebrow mt-10 text-mocha/55">Mood</p>
-              <p className="mt-4 text-pretty text-3xl leading-tight text-charcoal sm:text-4xl">
+              <p className="mt-4 text-pretty text-2xl leading-tight text-charcoal sm:text-3xl">
                 {theme.mood.join(' · ')}
               </p>
 
               <div className="mt-10 flex items-center gap-4">
                 <Ornament className="h-10 w-10 text-taupe" />
-                <p className="max-w-xs font-body text-lg italic leading-relaxed text-mocha">
+                <p className="chapter-copy max-w-xs text-lg italic text-mocha">
                   Quiet details, warm neutrals, and a celebration that feels effortless.
                 </p>
               </div>

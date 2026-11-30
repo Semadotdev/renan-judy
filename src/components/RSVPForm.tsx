@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { addDoc, collection } from 'firebase/firestore';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check, Mail } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 import { formatWeddingDate } from '../lib/date';
 import { sendEmailSubmission } from '../lib/emailSubmit';
+import { weddingDb } from '../lib/firebase';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
@@ -107,6 +109,20 @@ export default function RSVPForm() {
       });
 
       try {
+        if (weddingDb) {
+          await addDoc(collection(weddingDb, 'wedding_rsvps'), {
+            name: formData.name.trim(),
+            attending: formData.attending,
+            guests: formData.attending === 'yes' ? formData.guests : 0,
+            message: formData.message.trim(),
+            submittedAt,
+          });
+        }
+      } catch (err) {
+        console.warn('RSVP could not be saved to Firestore', err);
+      }
+
+      try {
         const saved = localStorage.getItem(STORAGE_KEY);
         const existing = saved ? JSON.parse(saved) : [];
         localStorage.setItem(
@@ -141,7 +157,7 @@ export default function RSVPForm() {
     <section id="rsvp" className="relative overflow-hidden bg-milk py-24 text-charcoal sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
-          eyebrow="Chapter X"
+          eyebrow="Chapter IX"
           title="Reply"
           intro="Let us know if you will be joining us for the celebration."
         />
@@ -156,13 +172,13 @@ export default function RSVPForm() {
                   <span className="mx-2 font-display not-italic text-taupe">&amp;</span>
                   <span className="block">{weddingConfig.couple.person2}</span>
                 </p>
-                <p className="mt-5 max-w-sm font-body text-lg leading-relaxed text-oat/65">
+                <p className="chapter-copy mt-5 max-w-sm text-lg text-oat/85">
                   Please reply as soon as you can so we can prepare your place at the table.
                 </p>
               </div>
 
               <div className="mt-10 space-y-4 border-t border-taupe/25 pt-6">
-                <div className="flex items-center gap-3 text-oat/60">
+                <div className="flex items-center gap-3 text-oat/85">
                   <Mail size={15} strokeWidth={1.4} className="text-taupe" />
                   <a
                     href={`mailto:${weddingConfig.submissions.email}`}
@@ -171,7 +187,7 @@ export default function RSVPForm() {
                     {weddingConfig.submissions.email}
                   </a>
                 </div>
-                <div className="flex items-center gap-3 text-oat/60">
+                <div className="flex items-center gap-3 text-oat/85">
                   <Check size={15} strokeWidth={1.4} className="text-taupe" />
                   <p className="font-body text-base">
                     {formatWeddingDate(weddingConfig.date)}
@@ -207,7 +223,7 @@ export default function RSVPForm() {
                     <h3 className="mt-4 text-4xl leading-tight text-charcoal sm:text-5xl">
                       Your place is saved.
                     </h3>
-                    <p className="mt-4 max-w-sm font-body text-lg leading-relaxed text-mocha">
+                    <p className="chapter-copy mt-4 max-w-sm text-lg text-mocha">
                       Thank you, {formData.name.split(' ')[0]}. We cannot wait to share the day with you.
                     </p>
                     <button

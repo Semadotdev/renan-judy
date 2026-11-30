@@ -6,6 +6,7 @@ import {
   onSnapshot,
   orderBy,
   query,
+  where,
 } from 'firebase/firestore';
 import { motion } from 'framer-motion';
 import { PenLine } from 'lucide-react';
@@ -52,6 +53,7 @@ export default function Guestbook() {
 
     const wishesQuery = query(
       collection(wishWallDb, 'wedding_wishes'),
+      where('visibility', '==', 'public'),
       orderBy('submittedAt', 'desc'),
       limit(50),
     );
@@ -96,16 +98,16 @@ export default function Guestbook() {
     };
 
     try {
-      if (form.visibility === 'public') {
-        if (!wishWallDb) {
-          throw new Error('The wish wall is not available yet. Please try again.');
-        }
+      if (!wishWallDb) {
+        throw new Error('The wish wall is not available yet. Please try again.');
+      }
 
-        await addDoc(collection(wishWallDb, 'wedding_wishes'), {
-          ...wish,
-          visibility: 'public',
-        });
-      } else {
+      await addDoc(collection(wishWallDb, 'wedding_wishes'), {
+        ...wish,
+        visibility: form.visibility,
+      });
+
+      if (form.visibility === 'private') {
         await sendEmailSubmission({
           template: 'wishes',
           subject: `Private wish — ${wish.name}`,
@@ -149,7 +151,7 @@ export default function Guestbook() {
     <section id="wishes" className="relative overflow-hidden py-24 text-milk sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
-          eyebrow="Chapter XI"
+          eyebrow="Chapter X"
           title="Wishes for the Day"
           intro="Leave us a message for the road ahead."
           dark
@@ -169,47 +171,47 @@ export default function Guestbook() {
 
               <div className="mt-6 grid gap-4">
                 <label className="block">
-                  <span className="font-sans text-[0.56rem] uppercase tracking-[0.22em] text-oat/45">
+                  <span className="font-sans text-[0.56rem] uppercase tracking-[0.22em] text-oat/80">
                     Name *
                   </span>
                   <input
                     type="text"
                     value={form.name}
                     onChange={(event) => setForm({ ...form, name: event.target.value })}
-                    className="mt-2 field text-milk placeholder:text-milk/30"
+                    className="mt-2 field text-milk placeholder:text-milk/60"
                     placeholder="Your name"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="font-sans text-[0.56rem] uppercase tracking-[0.22em] text-oat/45">
+                  <span className="font-sans text-[0.56rem] uppercase tracking-[0.22em] text-oat/80">
                     From (optional)
                   </span>
                   <input
                     type="text"
                     value={form.location}
                     onChange={(event) => setForm({ ...form, location: event.target.value })}
-                    className="mt-2 field text-milk placeholder:text-milk/30"
+                    className="mt-2 field text-milk placeholder:text-milk/60"
                     placeholder="City or place"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="font-sans text-[0.56rem] uppercase tracking-[0.22em] text-oat/45">
+                  <span className="font-sans text-[0.56rem] uppercase tracking-[0.22em] text-oat/80">
                     Your wish *
                   </span>
                   <textarea
                     rows={6}
                     value={form.message}
                     onChange={(event) => setForm({ ...form, message: event.target.value })}
-                    className="mt-2 field resize-none text-milk placeholder:text-milk/30"
+                    className="mt-2 field resize-none text-milk placeholder:text-milk/60"
                     placeholder="Fair winds and following seas..."
                   />
                 </label>
               </div>
 
               <fieldset className="mt-5">
-                <legend className="font-sans text-[0.56rem] uppercase tracking-[0.22em] text-oat/45">
+                <legend className="font-sans text-[0.56rem] uppercase tracking-[0.22em] text-oat/80">
                   Where should this go?
                 </legend>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -248,7 +250,7 @@ export default function Guestbook() {
                       <span className="block font-sans text-[0.58rem] uppercase tracking-[0.18em] text-milk/85">
                         {option.label}
                       </span>
-                      <span className="mt-1.5 block font-body text-sm italic leading-snug text-oat/45">
+                      <span className="mt-1.5 block font-body text-sm italic leading-snug text-oat/80">
                         {option.help}
                       </span>
                     </label>
@@ -257,11 +259,11 @@ export default function Guestbook() {
               </fieldset>
 
               {error && (
-                <p className="mt-4 font-body text-sm leading-relaxed text-oat/60">{error}</p>
+                <p className="mt-4 font-body text-sm leading-relaxed text-oat/85">{error}</p>
               )}
 
               {submitError && (
-                <p role="alert" className="mt-4 font-body text-sm leading-relaxed text-oat/60">
+                <p role="alert" className="mt-4 font-body text-sm leading-relaxed text-oat/85">
                   {submitError}{' '}
                   <a
                     href={mailtoHref}
@@ -290,7 +292,7 @@ export default function Guestbook() {
                 <PenLine size={14} strokeWidth={1.5} />
               </button>
 
-              <p className="mt-5 font-sans text-[0.54rem] uppercase tracking-[0.18em] text-oat/35">
+              <p className="mt-5 font-sans text-[0.54rem] uppercase tracking-[0.18em] text-oat/75">
                 {activeVisibility === 'public'
                   ? 'Your postcard joins the wall for everyone to read.'
                   : 'Your postcard goes only to Judy & Renan by email.'}
@@ -299,7 +301,7 @@ export default function Guestbook() {
           </Reveal>
 
           {wallError && (
-            <p role="alert" className="font-body text-sm leading-relaxed text-oat/60">
+            <p role="alert" className="font-body text-sm leading-relaxed text-oat/85">
               {wallError}
             </p>
           )}
@@ -309,7 +311,7 @@ export default function Guestbook() {
               <Reveal delay={0.1}>
                 <div className="border border-taupe/25 px-6 py-12 text-center">
                   <p className="font-display text-4xl text-milk/90">Fair winds.</p>
-                  <p className="mt-3 font-body text-lg italic text-oat/55">
+                  <p className="chapter-copy mt-3 text-lg italic text-oat/80">
                     Be the first to leave a wish.
                   </p>
                 </div>
@@ -337,7 +339,7 @@ export default function Guestbook() {
                           {formatDate(entry.submittedAt)}
                         </p>
                       </div>
-                      <p className="mt-4 max-w-2xl text-pretty font-body text-xl italic leading-relaxed text-mocha">
+                      <p className="chapter-copy mt-4 max-w-2xl text-xl italic text-mocha">
                         “{entry.message}”
                       </p>
                     </div>

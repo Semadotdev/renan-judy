@@ -47,7 +47,7 @@ export default function TravelNotes() {
                   {place.phone && (
                     <a
                       href={`tel:${place.phone.replace(/[^0-9+]/g, '')}`}
-                      className="mt-3 inline-flex items-center gap-2.5 font-body text-base text-mocha transition-colors hover:text-charcoal"
+                      className="chapter-copy mt-3 inline-flex items-center gap-2.5 text-base text-mocha transition-colors hover:text-charcoal"
                     >
                       <Phone size={15} strokeWidth={1.4} className="shrink-0 text-taupe" />
                       {place.phone}
@@ -73,7 +73,7 @@ export default function TravelNotes() {
                     </p>
                     <div className="mt-5 space-y-3">
                       {notes.map((note) => (
-                        <p key={note} className="font-body text-base leading-relaxed text-mocha">
+                        <p key={note} className="chapter-copy text-base text-mocha">
                           {note}
                         </p>
                       ))}
@@ -89,7 +89,7 @@ export default function TravelNotes() {
               <div>
                 <p className="eyebrow text-taupe">The pin</p>
                 <h3 className="mt-4 text-3xl leading-tight text-milk">Find the celebration.</h3>
-                <p className="mt-3 font-body text-lg leading-relaxed text-oat/65">
+                <p className="chapter-copy mt-3 text-lg text-oat/85">
                   Use the location pin for the reception rather than the general address.
                 </p>
               </div>
@@ -103,7 +103,7 @@ export default function TravelNotes() {
                     loading="lazy"
                   />
                 </div>
-                <p className="mt-3 font-sans text-[0.56rem] uppercase tracking-[0.2em] text-oat/50">
+                <p className="mt-3 font-sans text-[0.56rem] uppercase tracking-[0.2em] text-oat/80">
                   {travel.qrCaption}
                 </p>
               </div>

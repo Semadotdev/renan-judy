@@ -42,8 +42,8 @@ function EventCard({ eyebrow, title, detail, dark = false }: EventCardProps) {
           <div className="flex items-start gap-3">
             <Clock3 size={16} strokeWidth={1.4} className={dark ? 'mt-1 text-taupe' : 'mt-1 text-mocha/60'} />
             <div>
-              <p className="font-sans text-[0.56rem] uppercase tracking-[0.22em] opacity-50">Time</p>
-              <p className={`mt-1 font-body text-lg ${dark ? 'text-oat/85' : 'text-mocha'}`}>
+              <p className="font-sans text-[0.56rem] uppercase tracking-[0.22em] opacity-75">Time</p>
+              <p className={`chapter-copy mt-1 text-lg ${dark ? 'text-oat/85' : 'text-mocha'}`}>
                 {detail.time ?? 'To be announced'}
               </p>
             </div>
@@ -52,12 +52,12 @@ function EventCard({ eyebrow, title, detail, dark = false }: EventCardProps) {
           <div className="flex items-start gap-3">
             <MapPin size={16} strokeWidth={1.4} className={dark ? 'mt-1 text-taupe' : 'mt-1 text-mocha/60'} />
             <div>
-              <p className="font-sans text-[0.56rem] uppercase tracking-[0.22em] opacity-50">Place</p>
+              <p className="font-sans text-[0.56rem] uppercase tracking-[0.22em] opacity-75">Place</p>
               <p className={`mt-1 font-body text-lg leading-snug ${dark ? 'text-oat/85' : 'text-mocha'}`}>
                 {detail.venue ?? 'Venue details to follow'}
               </p>
               {detail.address && (
-                <p className={`mt-1 font-body text-base ${dark ? 'text-oat/55' : 'text-mocha/70'}`}>
+                <p className={`chapter-copy mt-1 text-base ${dark ? 'text-oat/80' : 'text-mocha/70'}`}>
                   {detail.address}
                 </p>
               )}
@@ -73,13 +73,13 @@ function EventCard({ eyebrow, title, detail, dark = false }: EventCardProps) {
             target="_blank"
             rel="noreferrer"
             className={`inline-flex items-center gap-2 font-sans text-[0.58rem] uppercase tracking-[0.2em] transition-colors ${
-              dark ? 'text-oat/60 hover:text-milk' : 'text-mocha/65 hover:text-charcoal'
+              dark ? 'text-oat/85 hover:text-milk' : 'text-mocha/65 hover:text-charcoal'
             }`}
           >
             Open in maps <ArrowUpRight size={13} strokeWidth={1.4} />
           </a>
         ) : (
-          <p className={`font-body text-base italic ${dark ? 'text-oat/45' : 'text-mocha/55'}`}>
+          <p className={`chapter-copy text-base italic ${dark ? 'text-oat/80' : 'text-mocha/55'}`}>
             The route will be charted soon.
           </p>
         )}
@@ -122,7 +122,7 @@ function MapCard() {
         <div>
           <p className="eyebrow text-mocha/60">The route</p>
           <h3 className="mt-4 text-4xl leading-none text-charcoal">Finding your way</h3>
-          <p className="mt-4 max-w-sm font-body text-lg leading-relaxed text-mocha">
+          <p className="chapter-copy mt-4 max-w-sm text-lg text-mocha">
             {query
               ? 'Open the map for directions to the celebration.'
               : 'A map and travel notes will be added here once the venue is confirmed.'}
@@ -144,7 +144,7 @@ function MapCard() {
               Directions to follow
             </span>
           )}
-          <span className="font-body text-base italic text-mocha/55">{locationLabel}</span>
+          <span className="chapter-copy text-base italic text-mocha/55">{locationLabel}</span>
         </div>
       </div>
     </div>

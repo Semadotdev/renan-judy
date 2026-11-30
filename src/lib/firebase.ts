@@ -16,4 +16,5 @@ export const isFirebaseConfigured = Object.values(firebaseConfig).every(
 
 const app = isFirebaseConfigured ? initializeApp(firebaseConfig) : null;
 
-export const wishWallDb = app ? getFirestore(app) : null;
+export const weddingDb = app ? getFirestore(app) : null;
+export const wishWallDb = weddingDb;

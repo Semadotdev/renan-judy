@@ -28,34 +28,41 @@ export default function WeddingParty() {
                   <div>
                     <p className="eyebrow text-mocha/55">{group.title}</p>
                     {group.intro && (
-                      <p className="mt-3 font-body text-base leading-relaxed text-mocha/75">
+                      <p className="chapter-copy mt-3 text-base text-mocha/75">
                         {group.intro}
                       </p>
                     )}
                   </div>
 
-                  <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-                    {group.members.map((member, memberIndex) => (
-                      <div
-                        key={`${group.title}-${member.role ?? 'member'}-${member.name}-${memberIndex}`}
-                        className="border-b border-mocha/10 pb-3 last:border-0"
-                      >
-                        {member.role && (
-                          <p className="font-sans text-[0.56rem] uppercase tracking-[0.2em] text-mocha/45">
-                            {member.role}
+                  <div className="space-y-4">
+                    {group.members.map((member, memberIndex) => {
+                      const names = member.name.split(' & ');
+
+                      return (
+                        <div
+                          key={`${group.title}-${member.role ?? 'member'}-${member.name}-${memberIndex}`}
+                          className="border-b border-mocha/10 pb-3 last:border-0"
+                        >
+                          {member.role && (
+                            <p className="font-sans text-[0.56rem] uppercase tracking-[0.2em] text-mocha/45">
+                              {member.role}
+                            </p>
+                          )}
+                          <p className="mt-1 grid grid-cols-2 gap-x-2 whitespace-nowrap font-body text-[clamp(0.8rem,2.4vw,1.15rem)] leading-snug text-charcoal sm:text-[clamp(0.9rem,1.45vw,1.25rem)] lg:text-xl">
+                            {[0, 1].map((slot) => {
+                              const part = names[slot] ?? '';
+                              return (
+                                <span key={slot}>
+                                  {part && member.titles?.[slot]
+                                    ? `${member.titles[slot]} ${part}`
+                                    : part}
+                                </span>
+                              );
+                            })}
                           </p>
-                        )}
-                        <p className="mt-1 grid grid-cols-2 gap-x-2 break-words font-display text-base leading-snug text-charcoal sm:text-lg">
-                          {member.name.split(' & ').map((part, partIndex) => (
-                            <span key={`${part}-${partIndex}`}>
-                              {member.titles?.[partIndex]
-                                ? `${member.titles[partIndex]} ${part}`
-                                : part}
-                            </span>
-                          ))}
-                        </p>
-                      </div>
-                    ))}
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>

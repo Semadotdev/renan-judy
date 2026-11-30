@@ -24,7 +24,7 @@ export default function DressCode() {
           <Reveal delay={0.1}>
             <div className="border-t border-taupe/25 pt-7">
               <p className="eyebrow text-taupe">Comfortable elegance</p>
-              <p className="mt-4 max-w-xl font-body text-base italic leading-relaxed text-oat/50">
+              <p className="chapter-copy mt-4 max-w-xl text-base italic text-oat/80">
                 {dressCode.note}
               </p>
             </div>
@@ -47,7 +47,7 @@ export default function DressCode() {
                   <p className="font-sans text-[0.56rem] uppercase tracking-[0.24em] text-milk/80">
                     {COLOR_NAMES[index] ?? `Tone ${index + 1}`}
                   </p>
-                  <p className="mt-1 font-sans text-[0.56rem] uppercase tracking-[0.16em] text-milk/45">
+                  <p className="mt-1 font-sans text-[0.56rem] uppercase tracking-[0.16em] text-milk/75">
                     {color}
                   </p>
                 </div>
@@ -60,7 +60,7 @@ export default function DressCode() {
           <Reveal>
             <div className="h-full border border-milk/15 p-6">
               <p className="eyebrow text-taupe">Ninongs &amp; Ninangs</p>
-              <p className="mt-3 font-body text-base leading-relaxed text-oat/70">
+              <p className="chapter-copy mt-3 text-base text-oat/85">
                 {dressCode.formal}
               </p>
             </div>
@@ -68,7 +68,7 @@ export default function DressCode() {
           <Reveal delay={0.08}>
             <div className="h-full border border-milk/15 p-6">
               <p className="eyebrow text-taupe">Dear guests</p>
-              <p className="mt-3 font-body text-base leading-relaxed text-oat/70">
+              <p className="chapter-copy mt-3 text-base text-oat/85">
                 {dressCode.guests}
               </p>
             </div>
@@ -80,7 +80,7 @@ export default function DressCode() {
             <p className="font-sans text-[0.6rem] uppercase tracking-[0.24em] text-taupe">
               {dressCode.palette}
             </p>
-            <p className="max-w-2xl font-body text-lg italic leading-relaxed text-oat/55">
+            <p className="chapter-copy max-w-2xl font-bold text-lg italic text-oat/80">
               {dressCode.closing}
             </p>
           </div>

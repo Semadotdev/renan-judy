@@ -23,13 +23,13 @@ export default function Gifts() {
                 Celebratory Gifts
               </h2>
 
-              <p className="mx-auto mt-6 max-w-2xl text-pretty font-body text-xl leading-relaxed text-mocha">
+              <p className="chapter-copy mx-auto mt-6 max-w-2xl text-xl text-mocha">
                 {gifts.intro}
               </p>
 
               <div className="mx-auto my-8 h-px w-20 bg-taupe/50" />
 
-              <p className="mx-auto max-w-xl text-pretty font-body text-lg leading-relaxed text-mocha/85">
+              <p className="chapter-copy mx-auto max-w-xl text-lg text-mocha/85">
                 {gifts.body}
               </p>
 

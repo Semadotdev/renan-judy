@@ -13,7 +13,7 @@ export default function FAQ() {
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
-          eyebrow="Chapter XII"
+          eyebrow="Chapter XI"
           title="Before You Go"
           intro="A few practical notes for the day."
         />
@@ -31,7 +31,7 @@ export default function FAQ() {
                       <Plus size={15} strokeWidth={1.4} />
                     </span>
                   </summary>
-                  <p className="mt-4 max-w-2xl font-body text-lg leading-relaxed text-mocha">
+                  <p className="chapter-copy mt-4 max-w-2xl text-lg text-mocha">
                     {item.answer}
                   </p>
                 </details>
@@ -45,7 +45,7 @@ export default function FAQ() {
               <div className="relative">
                 <p className="eyebrow text-mocha/55">Travel notes</p>
                 <h3 className="mt-4 text-3xl leading-tight text-charcoal">Getting there</h3>
-                <p className="mt-4 font-body text-lg leading-relaxed text-mocha">
+                <p className="chapter-copy mt-4 text-lg text-mocha">
                   Nearby resorts and hotels, driving routes, and commute notes are listed in our travel
                   guide.
                 </p>
@@ -59,13 +59,13 @@ export default function FAQ() {
                   <p className="font-sans text-[0.56rem] uppercase tracking-[0.22em] text-mocha/45">
                     A note on the day
                   </p>
-                  <p className="mt-2 font-body text-base italic leading-relaxed text-mocha/75">
+                  <p className="chapter-copy mt-2 text-base italic text-mocha/75">
                     Bauan can be warm by midday. Light, breathable fabrics are always a good idea.
                   </p>
                 </div>
                 <div className="mt-7 flex items-center gap-3">
                   <Ornament className="h-9 w-9 text-taupe" />
-                  <p className="font-body text-base italic text-mocha/70">
+                  <p className="chapter-copy text-base italic text-mocha/70">
                     We look forward to celebrating with you.
                   </p>
                 </div>

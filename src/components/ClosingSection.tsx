@@ -23,22 +23,19 @@ export default function ClosingSection() {
           <h2 className="mx-auto mt-5 max-w-4xl text-balance text-[2.4rem] leading-[1.02] tracking-[-0.03em] text-milk sm:text-5xl lg:text-6xl">
             {weddingConfig.closing.title}
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-pretty font-body text-lg leading-relaxed text-oat/65 sm:text-xl">
-            {weddingConfig.closing.body}
-          </p>
           <div className="mx-auto mt-8 h-px w-24 bg-taupe/50" />
           <p className="mt-6 font-script italic text-3xl leading-tight text-oat sm:text-5xl">
             <span className="block">{weddingConfig.couple.person1}</span>
             <span className="block font-display not-italic text-taupe">&amp;</span>
             <span className="block">{weddingConfig.couple.person2}</span>
           </p>
-          <p className="mt-6 font-sans text-[0.62rem] uppercase tracking-[0.32em] text-oat/45">
+          <p className="mt-6 font-sans text-[0.62rem] uppercase tracking-[0.32em] text-oat/80">
             {formatWeddingDate(weddingConfig.date)}
           </p>
 
           <motion.a
             href="#invitation"
-            className="mt-10 inline-flex items-center gap-3 font-sans text-[0.58rem] uppercase tracking-[0.22em] text-milk/45 transition-colors hover:text-milk"
+            className="mt-10 inline-flex items-center gap-3 font-sans text-[0.58rem] uppercase tracking-[0.22em] text-milk/75 transition-colors hover:text-milk"
             whileHover={{ y: -3 }}
           >
             Return to the beginning
@@ -46,7 +43,7 @@ export default function ClosingSection() {
           </motion.a>
         </Reveal>
 
-        <div className="mt-20 flex flex-col items-center justify-between gap-3 border-t border-milk/10 pt-6 font-sans text-[0.52rem] uppercase tracking-[0.18em] text-milk/25 sm:flex-row">
+        <div className="mt-20 flex flex-col items-center justify-between gap-3 border-t border-milk/10 pt-6 font-sans text-[0.52rem] uppercase tracking-[0.18em] text-milk/70 sm:flex-row">
           <p>
             {weddingConfig.couple.person1} &amp; {weddingConfig.couple.person2} · A new chapter
           </p>

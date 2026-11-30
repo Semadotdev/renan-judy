@@ -32,7 +32,7 @@ export default function SectionHeading({
         </p>
       </div>
       <h2
-        className={`mt-5 text-balance text-[2.65rem] leading-[0.98] tracking-[-0.03em] sm:text-6xl lg:text-7xl ${
+        className={`mt-5 text-balance font-script font-semibold italic text-[2.65rem] leading-[1.05] tracking-[-0.03em] sm:text-6xl lg:text-7xl ${
           dark ? 'text-milk' : 'text-charcoal'
         }`}
       >
@@ -40,9 +40,9 @@ export default function SectionHeading({
       </h2>
       {intro && (
         <p
-          className={`mt-5 max-w-2xl text-pretty text-lg leading-relaxed sm:text-xl ${
+          className={`chapter-copy mt-5 max-w-2xl text-lg sm:text-xl ${
             centered ? 'mx-auto' : ''
-          } ${dark ? 'text-oat/75' : 'text-mocha'}`}
+          } ${dark ? 'text-oat/90' : 'text-mocha'}`}
         >
           {intro}
         </p>

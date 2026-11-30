@@ -191,7 +191,7 @@ export const weddingConfig: WeddingConfig = {
   weddingParty: [
     {
       title: 'Parents of the Bride',
-      members: [{ titles: ['Mr.', 'Mrs.'], name: 'Epifanio Castillo & Neneth Castillo' }],
+      members: [{ titles: ['Mr.', 'Mrs.'], name: 'Epifanio Castillo ♱ & Neneth Castillo' }],
     },
     {
       title: 'Parents of the Groom',
@@ -200,47 +200,46 @@ export const weddingConfig: WeddingConfig = {
     {
       title: 'Principal Sponsors',
       members: [
-        { titles: ['Mr.', 'Mrs.'], name: 'Cornelio Castillo & Geronima Castillo' },
+        { titles: ['Mr.', 'Ms.'], name: 'Cornelio Castillo & Geronima Castillo' },
         { titles: ['Mrs.'], name: 'Jingle Exson' },
         { titles: ['Mr.', 'Mrs.'], name: 'Antonio Castillo & Cosmera Castillo' },
         { titles: ['Mr.', 'Mrs.'], name: 'Vivencio Manalo & Emma Manalo' },
         { titles: ['Mr.', 'Mrs.'], name: 'John Lou Datinggaling & Marilyn Datinggaling' },
         { titles: ['Mr.', 'Mrs.'], name: 'Roberto Dipasupil & Victoria Dipasupil' },
         { titles: ['Mr.', 'Mrs.'], name: 'Fernando De Jesus & Lea De Jesus' },
-        { titles: ['Mr.', 'Mrs.'], name: 'Jonathan Metrillo & Luniningning Metrillo' },
+        { titles: ['Mr.', 'Mrs.'], name: 'Jonathan Metrillo & Luningning Metrillo' },
       ],
     },
     {
       title: 'Best Man & Matron of Honor',
       members: [
-        { role: 'Best Man', titles: ['Mr.'], name: 'Renz Kimlee Adame' },
-        { role: 'Matron of Honor', titles: ['Mrs.'], name: 'Lady Ann Nababblit' },
-      ],
-    },
-    {
-      title: 'Groomsman & Bridesmaid',
-      members: [
-        { role: 'Groomsman', titles: ['Mr.'], name: 'John Louie Baterna' },
-        { role: 'Bridesmaid', titles: ['Ms.'], name: 'Leslie Laulhati' },
+        { role: 'Best Man', name: 'Renz Kimlee Adame' },
+        { role: 'Matron of Honor', name: 'Lady Ann Nabablit' },
       ],
     },
     {
       title: 'Secondary Sponsors',
       members: [
-        { role: 'Veil', titles: ['Mr.', 'Mrs.'], name: 'Jerald Dotimas & Karla Espiritu' },
-        { role: 'Cord', titles: ['Mr.', 'Mrs.'], name: 'Christian Castillo & Joriebiel Silang' },
-        { role: 'Candle', titles: ['Mr.', 'Mrs.'], name: 'March Andrei Silang & Gale Anne Celis' },
-        { role: 'Candle', titles: ['Mr.', 'Mrs.'], name: 'John Lester Baterna & Brianna Esmerose Robles' },
+        { role: 'Veil', name: 'Jerald Dotimas & Karla Espiritu' },
+        { role: 'Cord', name: 'Christian Castillo & Joriebell Silang' },
+        { role: 'Candle', name: 'March Andrei Silang & Gale Anne Celis' },
         { role: 'Coin Bearer', name: 'John Gabriel Gutierrez & Khyra Jean Fandiño' },
         { role: 'Bible Bearer', name: 'Sky Kristoff Castillo & Sofia Mori Castillo' },
-        { role: 'Ring Bearer', name: 'Francis Silang & Princess Khaylenn Espiritu' },
+        { role: 'Ring Bearer', name: 'Francis Silang & Princess Khayleen Espiritu' },
+      ],
+    },
+    {
+      title: 'Groomsmen & Bridesmaids',
+      members: [
+        { role: 'Groomsman', name: 'John Lester Baterna & John Louie Baterna' },
+        { role: 'Bridesmaid', name: 'Brianna Essence Robles & Leslie Lualhati' },
       ],
     },
     {
       title: 'Flower Escort & Flower Girl',
       members: [
-        { role: 'Flower Escort', titles: ['Mr.'], name: 'Kelzy Fandiño' },
-        { role: 'Flower Girl', titles: ['Ms.'], name: 'Atasha Avery Castillo' },
+        { role: 'Flower Escort', name: 'Kelzy Fandiño' },
+        { role: 'Flower Girl', name: 'Atasha Avery Castillo' },
       ],
     },
   ],
@@ -365,7 +364,7 @@ export const weddingConfig: WeddingConfig = {
   },
   closing: {
     eyebrow: 'Until the very end',
-    title: 'The celebration doesn’t end with “I do.”',
+    title: 'We cannot wait to celebrate with you.',
     body:
       'We hope you’ll stay with us until the very end as we continue the celebration, share laughter, create beautiful memories, and enjoy every special moment together. Your presence makes our day even more meaningful, and we’d love to have you with us throughout the entire celebration.',
   },

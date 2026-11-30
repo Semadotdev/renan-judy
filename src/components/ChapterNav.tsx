@@ -68,7 +68,7 @@ export default function ChapterNav({ sections }: ChapterNavProps) {
                   className={`translate-x-2 whitespace-nowrap transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100 ${
                     isActive
                       ? 'text-milk opacity-100'
-                      : 'text-milk/50 opacity-0'
+                      : 'text-milk/75 opacity-0'
                   }`}
                 >
                   {String(index + 1).padStart(2, '0')} {section.label}
@@ -88,7 +88,7 @@ export default function ChapterNav({ sections }: ChapterNavProps) {
 
       <div className="fixed bottom-4 left-1/2 z-40 w-[min(92vw,26rem)] -translate-x-1/2 wide:hidden">
         <div className="flex items-center gap-3 rounded-full border border-milk/15 bg-charcoal/85 px-4 py-2.5 shadow-cinematic backdrop-blur-md">
-          <span className="max-w-[42vw] truncate font-sans text-[0.56rem] uppercase tracking-[0.2em] text-milk/70">
+          <span className="max-w-[42vw] truncate font-sans text-[0.56rem] uppercase tracking-[0.2em] text-milk/85">
             {activeLabel}
           </span>
           <div className="relative h-px flex-1 overflow-hidden bg-milk/15">

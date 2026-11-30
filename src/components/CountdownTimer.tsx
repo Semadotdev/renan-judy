@@ -83,7 +83,7 @@ export default function CountdownTimer({ targetDate, timezone }: CountdownTimerP
         animate={{ opacity: 1 }}
       >
         <p className="font-script italic text-5xl text-milk">The celebration has begun</p>
-        <p className="mt-4 font-body text-xl italic text-oat/65">Thank you for being part of our story.</p>
+        <p className="chapter-copy mt-4 text-xl italic text-oat/85">Thank you for being part of our story.</p>
       </motion.div>
     );
   }
@@ -114,7 +114,7 @@ export default function CountdownTimer({ targetDate, timezone }: CountdownTimerP
             <div className="font-display text-[clamp(2.9rem,7.5vw,5.6rem)] leading-none text-milk">
               <DigitRoller value={unit.value} pad={unit.pad} reduceMotion={reduceMotion} />
             </div>
-            <p className="mt-4 font-sans text-[0.58rem] uppercase tracking-[0.3em] text-oat/45">
+            <p className="mt-4 font-sans text-[0.58rem] uppercase tracking-[0.3em] text-oat/80">
               {unit.label}
             </p>
             {unit.label === 'Seconds' && (
@@ -127,7 +127,7 @@ export default function CountdownTimer({ targetDate, timezone }: CountdownTimerP
           </motion.div>
         ))}
       </div>
-      <p className="mt-5 text-center font-sans text-[0.56rem] uppercase tracking-[0.25em] text-oat/35">
+      <p className="mt-5 text-center font-sans text-[0.56rem] uppercase tracking-[0.25em] text-oat/75">
         {timezone.split('/').pop()?.replace(/_/g, ' ') ?? timezone} time
       </p>
     </div>

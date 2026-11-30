@@ -1,13 +1,15 @@
-# Firebase Setup for the Shared Wish Wall
+# Firebase Setup for the Shared Wish Wall and Admin Dashboard
 
-The wish wall uses Cloud Firestore so postcards appear on every device. RSVPs still use EmailJS and a local `localStorage` backup.
+Postcards and RSVPs are stored in Cloud Firestore so they appear on every device. EmailJS still sends submission emails from the site, and RSVPs keep a `localStorage` backup.
+
+The `/admin` page is public because no login was requested. Anyone who finds that URL can read every RSVP and every wish, including private ones. Do not link it from the invitation.
 
 ## 1. Enable Firestore
 
 1. Open your existing Firebase project.
 2. Go to **Build → Firestore Database**.
 3. Click **Create database**, choose production mode, and select a location.
-4. Create a collection named `wedding_wishes` if it is not there yet.
+4. Create collections named `wedding_wishes` and `wedding_rsvps` if they are not there yet.
 
 ## 2. Add the web config
 
@@ -45,15 +47,53 @@ service cloud.firestore {
         && request.resource.data.location is string
         && request.resource.data.location.size() <= 80
         && request.resource.data.submittedAt is string
-        && request.resource.data.visibility == 'public';
+        && request.resource.data.visibility in ['public', 'private'];
+      allow update, delete: if false;
+    }
+
+    match /wedding_rsvps/{rsvp} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(['name', 'attending', 'guests', 'message', 'submittedAt'])
+        && request.resource.data.keys().hasOnly(['name', 'attending', 'guests', 'message', 'submittedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.attending in ['yes', 'no']
+        && request.resource.data.guests is int
+        && request.resource.data.guests >= 0
+        && request.resource.data.guests <= 20
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.submittedAt is string;
       allow update, delete: if false;
     }
   }
 }
 ```
 
-Only public wishes are stored; private wishes go to email instead. Anyone with the link can read the wall, but nobody can edit or delete existing wishes from the site.
+Anyone with the link can read both collections, but nobody can edit or delete existing records from the site.
 
-## 4. Existing test postcards
+## 4. Create the wish wall index
+
+The public wish wall filters by `visibility` and sorts by newest first. Create a composite index in **Firestore Database → Indexes → Composite**:
+
+- Collection ID: `wedding_wishes`
+- `visibility`: Ascending
+- `submittedAt`: Descending
+- Query scope: Collection
+
+If the index is missing, Firestore shows a link in the browser console that creates it automatically.
+
+## 5. Admin dashboard
+
+The dashboard lives at `/admin`. `vercel.json` rewrites that path to `/index.html` so direct visits and refreshes work on Vercel.
+
+It shows:
+
+- total replies, attending, declined, and expected guest count
+- all RSVPs with search and CSV export
+- all wishes with visibility filter, search, and CSV export
+
+## 6. Existing test postcards
 
 Old postcards stored in browser `localStorage` are no longer read. The Firestore wall starts empty; clear the browser data only if you also want to reset an RSVP backup.
