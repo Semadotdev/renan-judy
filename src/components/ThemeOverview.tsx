@@ -58,7 +58,7 @@ export default function ThemeOverview() {
           <Reveal>
             <div className="border-t border-taupe/30 pt-7">
               <p className="eyebrow text-mocha/55">Style</p>
-              <p className="mt-4 whitespace-nowrap text-[clamp(0.85rem,4.6vw,1.875rem)] leading-tight text-charcoal">
+              <p className="mt-4 whitespace-nowrap text-[clamp(0.85rem,5.6vw,1.875rem)] leading-tight text-charcoal">
                 {theme.style.join(' · ')}
               </p>
 

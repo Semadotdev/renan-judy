@@ -48,7 +48,7 @@ export default function WeddingParty() {
                               {member.role}
                             </p>
                           )}
-                          <p className="mt-1 grid grid-cols-2 gap-x-2 whitespace-nowrap font-body text-[clamp(0.8rem,2.4vw,1.15rem)] leading-snug text-charcoal sm:text-[clamp(0.9rem,1.45vw,1.25rem)] lg:text-xl">
+                          <p className="mt-1 grid grid-cols-2 gap-x-2 whitespace-nowrap font-body text-[clamp(0.8rem,4vw,1.15rem)] leading-snug text-charcoal sm:text-[clamp(1.05rem,2.6vw,1.25rem)] lg:text-xl">
                             {[0, 1].map((slot) => {
                               const part = names[slot] ?? '';
                               return (
