@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { addDoc, collection } from 'firebase/firestore';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Check, Mail } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Mail, Minus, Plus } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 import { formatWeddingDate } from '../lib/date';
 import { sendEmailSubmission } from '../lib/emailSubmit';
@@ -351,25 +351,59 @@ export default function RSVPForm() {
                             <p className="mt-1 font-body text-lg text-charcoal">{formData.name}</p>
                           </div>
 
-                          <label className="block">
-                            <span className="font-sans text-[0.58rem] uppercase tracking-[0.22em] text-mocha/60">
+                          <div>
+                            <span
+                              id="rsvp-guests-label"
+                              className="font-sans text-[0.58rem] uppercase tracking-[0.22em] text-mocha/60"
+                            >
                               Number of guests joining you
                             </span>
-                            <input
-                              type="number"
-                              min={1}
-                              max={10}
-                              value={formData.guests}
-                              onChange={(event) =>
-                                setFormData({
-                                  ...formData,
-                                  guests: Math.max(1, Number(event.target.value) || 1),
-                                })
-                              }
-                              className="mt-2 field"
-                              aria-invalid={Boolean(errors.guests)}
-                              aria-describedby={errors.guests ? 'rsvp-guests-error' : undefined}
-                            />
+                            <div className="mt-2 flex items-center border border-mocha/25">
+                              <button
+                                type="button"
+                                aria-label="Decrease guests"
+                                disabled={formData.guests <= 1}
+                                onClick={() =>
+                                  setFormData({
+                                    ...formData,
+                                    guests: Math.max(1, formData.guests - 1),
+                                  })
+                                }
+                                className="flex h-12 w-12 items-center justify-center text-mocha transition-colors hover:bg-mocha/5 disabled:cursor-not-allowed disabled:opacity-30"
+                              >
+                                <Minus size={16} strokeWidth={1.4} />
+                              </button>
+                              <input
+                                type="number"
+                                min={1}
+                                max={10}
+                                value={formData.guests}
+                                onChange={(event) =>
+                                  setFormData({
+                                    ...formData,
+                                    guests: Math.min(10, Math.max(1, Number(event.target.value) || 1)),
+                                  })
+                                }
+                                className="field flex-1 border-0 text-center focus:border-0"
+                                aria-labelledby="rsvp-guests-label"
+                                aria-invalid={Boolean(errors.guests)}
+                                aria-describedby={errors.guests ? 'rsvp-guests-error' : undefined}
+                              />
+                              <button
+                                type="button"
+                                aria-label="Increase guests"
+                                disabled={formData.guests >= 10}
+                                onClick={() =>
+                                  setFormData({
+                                    ...formData,
+                                    guests: Math.min(10, formData.guests + 1),
+                                  })
+                                }
+                                className="flex h-12 w-12 items-center justify-center text-mocha transition-colors hover:bg-mocha/5 disabled:cursor-not-allowed disabled:opacity-30"
+                              >
+                                <Plus size={16} strokeWidth={1.4} />
+                              </button>
+                            </div>
                             {errors.guests && (
                               <span
                                 id="rsvp-guests-error"
@@ -378,7 +412,7 @@ export default function RSVPForm() {
                                 {errors.guests}
                               </span>
                             )}
-                          </label>
+                          </div>
                         </motion.div>
                       ) : (
                         <motion.div

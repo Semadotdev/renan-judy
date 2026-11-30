@@ -17,7 +17,7 @@ export default {
         charcoal: '#232323',
       },
       fontFamily: {
-        display: ['Bodoni Moda', 'Georgia', 'serif'],
+        display: ['Cormorant Garamond', 'Georgia', 'serif'],
         body: ['Cormorant Garamond', 'Georgia', 'serif'],
         script: ['Cormorant Garamond', 'Georgia', 'serif'],
         sans: ['Jost', 'system-ui', '-apple-system', 'sans-serif'],
