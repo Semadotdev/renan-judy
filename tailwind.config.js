@@ -41,6 +41,7 @@ export default {
         equalize: 'equalize 0.9s ease-in-out infinite alternate',
         'pulse-soft': 'pulseSoft 5s ease-in-out infinite',
         'slow-spin': 'spin 40s linear infinite',
+        'wish-scroll': 'wishScroll var(--wish-scroll-duration, 40s) linear infinite',
       },
       keyframes: {
         float: {
@@ -62,6 +63,10 @@ export default {
         pulseSoft: {
           '0%, 100%': { opacity: '0.35', transform: 'scale(1)' },
           '50%': { opacity: '0.6', transform: 'scale(1.04)' },
+        },
+        wishScroll: {
+          '0%': { transform: 'translateY(0)' },
+          '100%': { transform: 'translateY(-50%)' },
         },
       },
     },

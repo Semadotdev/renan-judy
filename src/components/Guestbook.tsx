@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   addDoc,
   collection,
@@ -8,7 +8,7 @@ import {
   query,
   where,
 } from 'firebase/firestore';
-import { motion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import { PenLine } from 'lucide-react';
 import { weddingConfig } from '../config/weddingConfig';
 import { sendEmailSubmission } from '../lib/emailSubmit';
@@ -47,6 +47,12 @@ export default function Guestbook() {
   const [error, setError] = useState('');
   const [submitError, setSubmitError] = useState('');
   const [wallError, setWallError] = useState('');
+  const [formHeight, setFormHeight] = useState<number | null>(null);
+  const [canLoop, setCanLoop] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const formRef = useRef<HTMLFormElement | null>(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!wishWallDb) return;
@@ -136,6 +142,72 @@ export default function Guestbook() {
   };
 
   const activeVisibility = status === 'submitted' ? submittedVisibility : form.visibility;
+  const shouldLoop = !reduceMotion && entries.length > 1 && canLoop;
+  const wishGroups = shouldLoop ? [entries, entries] : [entries];
+  const scrollDuration = Math.max(28, entries.length * 6);
+  const wallStyle = formHeight ? { height: formHeight } : { maxHeight: 'min(38rem, 65vh)' };
+  const staticOverflow = !shouldLoop && canLoop;
+
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+
+    const updateHeight = () => setFormHeight(form.getBoundingClientRect().height);
+    updateHeight();
+
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', updateHeight);
+      return () => window.removeEventListener('resize', updateHeight);
+    }
+
+    const observer = new ResizeObserver(() => updateHeight());
+    observer.observe(form);
+    window.addEventListener('resize', updateHeight);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateHeight);
+    };
+  }, []);
+
+  useEffect(() => {
+    const measureLoop = () => {
+      if (reduceMotion || entries.length < 2) {
+        setCanLoop(false);
+        return;
+      }
+
+      const viewport = viewportRef.current;
+      const track = trackRef.current;
+      if (!viewport || !track) {
+        setCanLoop(false);
+        return;
+      }
+
+      const firstGroup = track.children[0] as HTMLElement | undefined;
+      const singleHeight = firstGroup?.getBoundingClientRect().height ?? track.scrollHeight / 2;
+      setCanLoop(singleHeight > viewport.clientHeight + 8);
+    };
+
+    let frame2 = 0;
+    const frame1 = window.requestAnimationFrame(() => {
+      frame2 = window.requestAnimationFrame(measureLoop);
+    });
+    window.addEventListener('resize', measureLoop);
+
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measureLoop);
+      if (viewportRef.current) observer.observe(viewportRef.current);
+      if (trackRef.current) observer.observe(trackRef.current);
+    }
+
+    return () => {
+      window.cancelAnimationFrame(frame1);
+      window.cancelAnimationFrame(frame2);
+      window.removeEventListener('resize', measureLoop);
+      observer?.disconnect();
+    };
+  }, [entries, formHeight, reduceMotion]);
 
   const mailtoHref = `mailto:${weddingConfig.submissions.email}?subject=${encodeURIComponent(
     `Postcard — ${form.name.trim() || 'Guest'}`,
@@ -160,6 +232,7 @@ export default function Guestbook() {
         <div className="mt-14 grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           <Reveal>
             <form
+              ref={formRef}
               onSubmit={handleSubmit}
               className="night-panel relative overflow-hidden border border-taupe/30 p-7 sm:p-9"
               noValidate
@@ -306,48 +379,83 @@ export default function Guestbook() {
             </p>
           )}
 
-          <div className="space-y-4">
+          <Reveal delay={0.1} className="min-w-0">
             {entries.length === 0 ? (
-              <Reveal delay={0.1}>
-                <div className="border border-taupe/25 px-6 py-12 text-center">
-                  <p className="font-display text-4xl text-milk/90">Fair winds.</p>
-                  <p className="chapter-copy mt-3 text-lg italic text-oat/80">
-                    Be the first to leave a wish.
-                  </p>
-                </div>
-              </Reveal>
+              <div className="border border-taupe/25 px-6 py-12 text-center">
+                <p className="font-display text-4xl text-milk/90">Fair winds.</p>
+                <p className="chapter-copy mt-3 text-lg italic text-oat/80">
+                  Be the first to leave a wish.
+                </p>
+              </div>
             ) : (
-              entries.map((entry, index) => (
-                <Reveal key={entry.id} delay={index * 0.05}>
-                  <motion.article
-                    className="paper relative overflow-hidden border border-taupe/30 px-6 py-7 text-charcoal"
-                    whileHover={{ y: -4 }}
-                    transition={{ duration: 0.45 }}
-                  >
-                    <div className="absolute inset-3 border border-mocha/10" />
-                    <div className="relative">
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div>
-                          <p className="font-display text-2xl">{entry.name}</p>
-                          {entry.location && (
-                            <p className="font-sans text-[0.56rem] uppercase tracking-[0.18em] text-mocha/50">
-                              {entry.location}
-                            </p>
-                          )}
-                        </div>
-                        <p className="font-sans text-[0.54rem] uppercase tracking-[0.18em] text-mocha/40">
-                          {formatDate(entry.submittedAt)}
-                        </p>
+              <div
+                ref={viewportRef}
+                className="wish-wall-viewport relative overflow-hidden"
+                style={wallStyle}
+              >
+                <div
+                  ref={trackRef}
+                  key={shouldLoop ? `loop-${entries.length}` : 'static'}
+                  className={
+                    shouldLoop
+                      ? 'wish-wall-track'
+                      : `h-full pr-1 ${staticOverflow ? 'overflow-y-auto' : 'overflow-hidden'}`
+                  }
+                  style={
+                    shouldLoop
+                      ? ({ '--wish-scroll-duration': `${scrollDuration}s` } as React.CSSProperties)
+                      : undefined
+                  }
+                >
+                  {wishGroups.map((group, groupIndex) => {
+                    const duplicate = groupIndex > 0;
+                    return (
+                      <div
+                        key={duplicate ? 'wish-group-duplicate' : 'wish-group-primary'}
+                        aria-hidden={duplicate || undefined}
+                        className={`space-y-4 ${duplicate ? 'pt-4' : ''}`}
+                      >
+                        {group.map((entry) => (
+                          <article
+                            key={duplicate ? `${entry.id}-duplicate` : entry.id}
+                            className="paper relative overflow-hidden border border-taupe/30 px-6 py-7 text-charcoal transition-transform duration-500 hover:-translate-y-1"
+                          >
+                            <div className="absolute inset-3 border border-mocha/10" />
+                            <div className="relative">
+                              <div className="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                  <p className="font-display text-2xl">{entry.name}</p>
+                                  {entry.location && (
+                                    <p className="font-sans text-[0.56rem] uppercase tracking-[0.18em] text-mocha/50">
+                                      {entry.location}
+                                    </p>
+                                  )}
+                                </div>
+                                <p className="font-sans text-[0.54rem] uppercase tracking-[0.18em] text-mocha/40">
+                                  {formatDate(entry.submittedAt)}
+                                </p>
+                              </div>
+                              <p className="chapter-copy mt-4 max-w-2xl text-xl italic text-mocha">
+                                “{entry.message}”
+                              </p>
+                            </div>
+                          </article>
+                        ))}
                       </div>
-                      <p className="chapter-copy mt-4 max-w-2xl text-xl italic text-mocha">
-                        “{entry.message}”
-                      </p>
-                    </div>
-                  </motion.article>
-                </Reveal>
-              ))
+                    );
+                  })}
+                </div>
+                <div
+                  className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-charcoal/70 to-transparent"
+                  aria-hidden="true"
+                />
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-charcoal/70 to-transparent"
+                  aria-hidden="true"
+                />
+              </div>
             )}
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

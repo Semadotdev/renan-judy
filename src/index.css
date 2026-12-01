@@ -86,6 +86,27 @@
   .faq-item[open] .faq-icon {
     transform: rotate(45deg);
   }
+
+  .wish-wall-track {
+    display: flex;
+    flex-direction: column;
+    animation: wish-scroll var(--wish-scroll-duration, 40s) linear infinite;
+    will-change: transform;
+  }
+
+  .wish-wall-viewport:hover .wish-wall-track,
+  .wish-wall-viewport:focus-within .wish-wall-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes wish-scroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
 }
 
 @layer utilities {
