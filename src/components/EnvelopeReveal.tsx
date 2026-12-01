@@ -106,9 +106,7 @@ export default function EnvelopeReveal({ onOpen }: EnvelopeRevealProps) {
         >
           <p className="eyebrow text-taupe">The wedding of</p>
           <p className="mt-4 font-script italic text-3xl leading-tight text-milk sm:text-4xl">
-            <span className="block">{weddingConfig.couple.person1}</span>
-            <span className="block font-display not-italic text-taupe">&amp;</span>
-            <span className="block">{weddingConfig.couple.person2}</span>
+            <span className="block">{weddingConfig.couple.person3} &amp; {weddingConfig.couple.person4}</span>
           </p>
           <p className="mt-3 font-sans text-[0.62rem] uppercase tracking-[0.3em] text-oat/80">
             {formatWeddingDate(weddingConfig.date)}

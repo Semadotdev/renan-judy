@@ -168,9 +168,7 @@ export default function RSVPForm() {
               <div>
                 <p className="eyebrow text-taupe">Your response</p>
                 <p className="mt-5 font-script italic text-3xl leading-tight text-milk sm:text-4xl">
-                  {weddingConfig.couple.person1}
-                  <span className="mx-2 font-display not-italic text-taupe">&amp;</span>
-                  <span className="block">{weddingConfig.couple.person2}</span>
+                  {weddingConfig.couple.person3} &amp; {weddingConfig.couple.person4}
                 </p>
                 <p className="chapter-copy mt-5 max-w-sm text-lg text-oat/85">
                   Please reply as soon as you can so we can prepare your place at the table.

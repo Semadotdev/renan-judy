@@ -61,6 +61,8 @@ export interface WeddingConfig {
   couple: {
     person1: string;
     person2: string;
+    person3: string;
+    person4: string
   };
   date: string;
   timezone: string;
@@ -135,6 +137,8 @@ export const weddingConfig: WeddingConfig = {
   couple: {
     person1: 'Judy Castillo',
     person2: 'Renan Tipactipac',
+    person3: 'Judy',
+    person4: 'Renan'
   },
   date: '2026-12-28',
   timezone: 'Asia/Manila',

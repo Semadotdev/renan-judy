@@ -126,9 +126,7 @@ function App() {
                       </p>
                       <div className="mx-auto mt-8 h-px w-20 bg-taupe/50" />
                       <p className="mt-6 font-script italic text-3xl leading-tight text-charcoal sm:text-4xl">
-                        <span className="block">{weddingConfig.couple.person1}</span>
-                        <span className="block font-display not-italic text-taupe">&amp;</span>
-                        <span className="block">{weddingConfig.couple.person2}</span>
+                        <span className="block">{weddingConfig.couple.person3} &amp; {weddingConfig.couple.person4}</span>
                       </p>
                     </Reveal>
                   </div>

@@ -32,38 +32,32 @@ export default function InvitationCard() {
         <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.78fr] lg:gap-16">
           <div>
             <motion.div
-              className="flex flex-wrap items-center gap-3"
+              className="flex flex-wrap items-center justify-center gap-3 lg:justify-start"
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease }}
             >
-              <span className="h-px w-10 bg-taupe" />
+              <span className="hidden h-px w-10 bg-taupe lg:block" />
               <p className="eyebrow text-taupe">
                 {formatWeddingDate(date)} · {formatWeddingDay(date)}
               </p>
             </motion.div>
 
             <motion.div
-              className="mt-7"
+              className="mt-7 text-center lg:text-left"
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 32, filter: 'blur(12px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{ duration: 1.2, delay: 0.35, ease }}
             >
-              <h1 className="font-script italic text-[clamp(2.6rem,7.5vw,5.5rem)] leading-[1.15] tracking-[-0.02em] text-milk">
-                {couple.person1}
-              </h1>
-              <div className="my-1 flex items-center gap-4 pl-2 sm:pl-5">
-                <span className="h-px w-16 bg-taupe/50 sm:w-24" />
-                <span className="font-display text-3xl text-taupe">&amp;</span>
-                <span className="h-px w-16 bg-taupe/50 sm:w-24" />
-              </div>
-              <h1 className="font-script italic text-[clamp(2.6rem,7.5vw,5.5rem)] leading-[1.15] tracking-[-0.02em] text-milk sm:pl-16">
-                {couple.person2}
+              <h1 className="whitespace-nowrap font-script italic text-[clamp(2.1rem,7.5vw,5.5rem)] leading-[1.15] tracking-[-0.02em] text-milk">
+                {couple.person3}{' '}
+                <span className="font-display not-italic text-taupe">&amp;</span>{' '}
+                {couple.person4}
               </h1>
             </motion.div>
 
             <motion.p
-              className="mt-8 max-w-md font-body text-xl leading-relaxed text-oat/90 sm:text-2xl"
+              className="mx-auto mt-8 max-w-md text-center font-body text-xl leading-relaxed text-oat/90 sm:text-2xl lg:mx-0 lg:text-left"
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.85, ease }}
@@ -73,7 +67,7 @@ export default function InvitationCard() {
             </motion.p>
 
             <motion.div
-              className="mt-9 flex flex-wrap items-center gap-4"
+              className="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start"
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 1.05, ease }}
