@@ -133,6 +133,40 @@ function Pagination({
   );
 }
 
+function ExpandableText({
+  text,
+  limit = 140,
+  className = '',
+  buttonClassName = 'text-taupe hover:text-milk',
+}: {
+  text: string;
+  limit?: number;
+  className?: string;
+  buttonClassName?: string;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const normalized = text.trim();
+
+  if (!normalized) return <span className={className}>—</span>;
+  if (normalized.length <= limit) return <span className={className}>{normalized}</span>;
+
+  return (
+    <div className={className}>
+      <span className="whitespace-pre-wrap break-words">
+        {expanded ? normalized : `${normalized.slice(0, limit).trimEnd()}…`}
+      </span>
+      <button
+        type="button"
+        onClick={() => setExpanded((value) => !value)}
+        aria-expanded={expanded}
+        className={`mt-2 block font-sans text-[0.58rem] uppercase tracking-[0.16em] transition-colors ${buttonClassName}`}
+      >
+        {expanded ? 'See less' : 'See more'}
+      </button>
+    </div>
+  );
+}
+
 function SummaryCard({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="border border-taupe/30 bg-charcoal/40 p-5">
@@ -479,7 +513,7 @@ export default function AdminDashboard() {
                             )}
                           </td>
                           <td className="max-w-md py-4 pr-4 align-top text-oat/85">
-                            {rsvp.message || '—'}
+                            <ExpandableText text={rsvp.message} />
                           </td>
                           <td className="py-4 align-top text-sm text-oat/70">
                             {formatTimestamp(rsvp.submittedAt)}
@@ -576,7 +610,7 @@ export default function AdminDashboard() {
                             </span>
                           </td>
                           <td className="max-w-xl py-4 pr-4 align-top text-oat/85">
-                            {wish.message}
+                            <ExpandableText text={wish.message} />
                           </td>
                           <td className="py-4 align-top text-sm text-oat/70">
                             {formatTimestamp(wish.submittedAt)}

@@ -435,7 +435,7 @@ export default function Guestbook() {
                                   {formatDate(entry.submittedAt)}
                                 </p>
                               </div>
-                              <p className="chapter-copy mt-4 max-w-2xl text-xl italic text-mocha">
+                              <p className="chapter-copy mt-4 max-w-2xl whitespace-pre-wrap break-words text-xl italic text-mocha">
                                 “{entry.message}”
                               </p>
                             </div>
