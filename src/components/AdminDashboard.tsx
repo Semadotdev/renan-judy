@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { collection, doc, onSnapshot, orderBy, query, updateDoc } from 'firebase/firestore';
-import { ArrowLeft, Download, RefreshCw, Search } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Download, RefreshCw, Search } from 'lucide-react';
 import { weddingDb } from '../lib/firebase';
 
 type Attending = 'yes' | 'no';
 type Visibility = 'public' | 'private';
+
+const PAGE_SIZE = 10;
 
 interface RsvpRecord {
   id: string;
@@ -82,6 +84,55 @@ function downloadCsv(filename: string, headers: string[], rows: (string | number
   window.setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
+function Pagination({
+  label,
+  page,
+  pageCount,
+  total,
+  onPageChange,
+}: {
+  label: string;
+  page: number;
+  pageCount: number;
+  total: number;
+  onPageChange: (page: number) => void;
+}) {
+  const start = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
+  const end = Math.min(page * PAGE_SIZE, total);
+
+  return (
+    <nav
+      aria-label={label}
+      className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-taupe/20 pt-5 font-sans text-[0.62rem] uppercase tracking-[0.16em] text-oat/75"
+    >
+      <p aria-live="polite">
+        Showing {start}–{end} of {total}
+      </p>
+      <div className="flex flex-wrap items-center gap-3">
+        <p>Page {page} of {pageCount}</p>
+        <button
+          type="button"
+          onClick={() => onPageChange(page - 1)}
+          disabled={page <= 1}
+          className="cinematic-link border-taupe/45 text-milk disabled:cursor-not-allowed disabled:opacity-35"
+        >
+          <ChevronLeft size={14} strokeWidth={1.4} />
+          Previous
+        </button>
+        <button
+          type="button"
+          onClick={() => onPageChange(page + 1)}
+          disabled={page >= pageCount}
+          className="cinematic-link border-taupe/45 text-milk disabled:cursor-not-allowed disabled:opacity-35"
+        >
+          Next
+          <ChevronRight size={14} strokeWidth={1.4} />
+        </button>
+      </div>
+    </nav>
+  );
+}
+
 function SummaryCard({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="border border-taupe/30 bg-charcoal/40 p-5">
@@ -103,6 +154,8 @@ export default function AdminDashboard() {
   const [guestDrafts, setGuestDrafts] = useState<Record<string, string>>({});
   const [guestErrors, setGuestErrors] = useState<Record<string, string>>({});
   const [savingGuests, setSavingGuests] = useState<Record<string, boolean>>({});
+  const [rsvpPage, setRsvpPage] = useState(1);
+  const [wishPage, setWishPage] = useState(1);
 
   useEffect(() => {
     if (!weddingDb) {
@@ -175,6 +228,24 @@ export default function AdminDashboard() {
           wish.message.toLowerCase().includes(search)),
     );
   }, [wishes, wishSearch, visibilityFilter]);
+
+  const rsvpPageCount = Math.max(1, Math.ceil(filteredRsvps.length / PAGE_SIZE));
+  const wishPageCount = Math.max(1, Math.ceil(filteredWishes.length / PAGE_SIZE));
+  const currentRsvpPage = Math.min(rsvpPage, rsvpPageCount);
+  const currentWishPage = Math.min(wishPage, wishPageCount);
+  const paginatedRsvps = useMemo(
+    () => filteredRsvps.slice((currentRsvpPage - 1) * PAGE_SIZE, currentRsvpPage * PAGE_SIZE),
+    [filteredRsvps, currentRsvpPage],
+  );
+  const paginatedWishes = useMemo(
+    () => filteredWishes.slice((currentWishPage - 1) * PAGE_SIZE, currentWishPage * PAGE_SIZE),
+    [filteredWishes, currentWishPage],
+  );
+
+  useEffect(() => setRsvpPage(1), [rsvpSearch]);
+  useEffect(() => setWishPage(1), [wishSearch, visibilityFilter]);
+  useEffect(() => setRsvpPage((page) => Math.min(page, rsvpPageCount)), [rsvpPageCount]);
+  useEffect(() => setWishPage((page) => Math.min(page, wishPageCount)), [wishPageCount]);
 
   const clearGuestDraft = (id: string) => {
     setGuestDrafts((current) => {
@@ -365,7 +436,7 @@ export default function AdminDashboard() {
                         </td>
                       </tr>
                     ) : (
-                      filteredRsvps.map((rsvp) => (
+                      paginatedRsvps.map((rsvp) => (
                         <tr key={rsvp.id} className="border-b border-taupe/15 last:border-0">
                           <td className="py-4 pr-4 align-top text-lg text-milk">{rsvp.name}</td>
                           <td className="py-4 pr-4 align-top text-oat/85">
@@ -419,6 +490,13 @@ export default function AdminDashboard() {
                   </tbody>
                 </table>
               </div>
+              <Pagination
+                label="RSVP pages"
+                page={currentRsvpPage}
+                pageCount={rsvpPageCount}
+                total={filteredRsvps.length}
+                onPageChange={setRsvpPage}
+              />
             </section>
 
             <section className="mt-10 border border-taupe/30 p-5 sm:p-7">
@@ -482,7 +560,7 @@ export default function AdminDashboard() {
                         </td>
                       </tr>
                     ) : (
-                      filteredWishes.map((wish) => (
+                      paginatedWishes.map((wish) => (
                         <tr key={wish.id} className="border-b border-taupe/15 last:border-0">
                           <td className="py-4 pr-4 align-top text-lg text-milk">{wish.name}</td>
                           <td className="py-4 pr-4 align-top text-oat/85">{wish.location || '—'}</td>
@@ -509,6 +587,13 @@ export default function AdminDashboard() {
                   </tbody>
                 </table>
               </div>
+              <Pagination
+                label="Wish pages"
+                page={currentWishPage}
+                pageCount={wishPageCount}
+                total={filteredWishes.length}
+                onPageChange={setWishPage}
+              />
             </section>
           </>
         )}
