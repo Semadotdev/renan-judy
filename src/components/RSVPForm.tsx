@@ -66,7 +66,7 @@ export default function RSVPForm() {
     }
 
     if (current === 'guests' && formData.guests < 1) {
-      nextErrors.guests = 'At least one guest is required.';
+      nextErrors.guests = 'At least one person is required.';
     }
 
     setErrors(nextErrors);
@@ -354,12 +354,12 @@ export default function RSVPForm() {
                               id="rsvp-guests-label"
                               className="font-sans text-[0.58rem] uppercase tracking-[0.22em] text-mocha/60"
                             >
-                              Number of guests joining you
+                              What is your total head count?
                             </span>
                             <div className="mt-2 flex items-center border border-mocha/25">
                               <button
                                 type="button"
-                                aria-label="Decrease guests"
+                                aria-label="Decrease head count"
                                 disabled={formData.guests <= 1}
                                 onClick={() =>
                                   setFormData({
@@ -389,7 +389,7 @@ export default function RSVPForm() {
                               />
                               <button
                                 type="button"
-                                aria-label="Increase guests"
+                                aria-label="Increase head count"
                                 disabled={formData.guests >= 10}
                                 onClick={() =>
                                   setFormData({

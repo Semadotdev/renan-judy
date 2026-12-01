@@ -65,13 +65,17 @@ service cloud.firestore {
         && request.resource.data.message is string
         && request.resource.data.message.size() <= 1000
         && request.resource.data.submittedAt is string;
-      allow update, delete: if false;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['guests'])
+        && request.resource.data.guests is int
+        && request.resource.data.guests >= 0
+        && request.resource.data.guests <= 20;
+      allow delete: if false;
     }
   }
 }
 ```
 
-Anyone with the link can read both collections, but nobody can edit or delete existing records from the site.
+Anyone with the link can read both collections and change only the `guests` field of an RSVP. The admin page has no authentication, so anyone with the Firebase config can edit guest counts; add auth before publishing these rules if that is a concern.
 
 ## 4. Create the wish wall index
 

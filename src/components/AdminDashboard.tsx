@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { collection, onSnapshot, orderBy, query } from 'firebase/firestore';
+import { collection, doc, onSnapshot, orderBy, query, updateDoc } from 'firebase/firestore';
 import { ArrowLeft, Download, RefreshCw, Search } from 'lucide-react';
 import { weddingDb } from '../lib/firebase';
 
@@ -100,6 +100,9 @@ export default function AdminDashboard() {
   const [rsvpSearch, setRsvpSearch] = useState('');
   const [wishSearch, setWishSearch] = useState('');
   const [visibilityFilter, setVisibilityFilter] = useState<'all' | Visibility>('all');
+  const [guestDrafts, setGuestDrafts] = useState<Record<string, string>>({});
+  const [guestErrors, setGuestErrors] = useState<Record<string, string>>({});
+  const [savingGuests, setSavingGuests] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (!weddingDb) {
@@ -145,8 +148,6 @@ export default function AdminDashboard() {
     const attending = rsvps.filter((rsvp) => rsvp.attending === 'yes');
     return {
       responses: rsvps.length,
-      attending: attending.length,
-      declined: rsvps.filter((rsvp) => rsvp.attending === 'no').length,
       guests: attending.reduce((total, rsvp) => total + rsvp.guests, 0),
       publicWishes: wishes.filter((wish) => wish.visibility === 'public').length,
       privateWishes: wishes.filter((wish) => wish.visibility === 'private').length,
@@ -174,6 +175,66 @@ export default function AdminDashboard() {
           wish.message.toLowerCase().includes(search)),
     );
   }, [wishes, wishSearch, visibilityFilter]);
+
+  const clearGuestDraft = (id: string) => {
+    setGuestDrafts((current) => {
+      const next = { ...current };
+      delete next[id];
+      return next;
+    });
+  };
+
+  const clearGuestError = (id: string) => {
+    setGuestErrors((current) => {
+      const next = { ...current };
+      delete next[id];
+      return next;
+    });
+  };
+
+  const commitGuestCount = async (rsvp: RsvpRecord) => {
+    const draft = guestDrafts[rsvp.id];
+    if (draft === undefined || savingGuests[rsvp.id]) return;
+
+    const value = Number(draft);
+    if (!Number.isInteger(value) || value < 1 || value > 10) {
+      setGuestErrors((current) => ({ ...current, [rsvp.id]: 'Enter 1–10.' }));
+      clearGuestDraft(rsvp.id);
+      return;
+    }
+
+    if (value === rsvp.guests) {
+      clearGuestDraft(rsvp.id);
+      clearGuestError(rsvp.id);
+      return;
+    }
+
+    if (!weddingDb) {
+      setGuestErrors((current) => ({ ...current, [rsvp.id]: 'Firebase is not configured.' }));
+      clearGuestDraft(rsvp.id);
+      return;
+    }
+
+    setSavingGuests((current) => ({ ...current, [rsvp.id]: true }));
+    try {
+      await updateDoc(doc(weddingDb, 'wedding_rsvps', rsvp.id), { guests: value });
+      setRsvps((current) =>
+        current.map((entry) => (entry.id === rsvp.id ? { ...entry, guests: value } : entry)),
+      );
+      clearGuestDraft(rsvp.id);
+      clearGuestError(rsvp.id);
+    } catch (err) {
+      console.warn('Guest count could not be updated', err);
+      setGuestErrors((current) => ({ ...current, [rsvp.id]: 'Could not save.' }));
+      clearGuestDraft(rsvp.id);
+    } finally {
+      setSavingGuests((current) => {
+        const next = { ...current };
+        delete next[rsvp.id];
+        return next;
+      });
+    }
+  };
 
   const loading = !rsvpsLoaded || !wishesLoaded;
 
@@ -243,11 +304,9 @@ export default function AdminDashboard() {
           <p className="mt-10 text-oat/80">Loading wedding data...</p>
         ) : (
           <>
-            <section aria-label="RSVP summary" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <section aria-label="RSVP summary" className="grid gap-4 sm:grid-cols-2">
               <SummaryCard label="Total replies" value={summary.responses} />
-              <SummaryCard label="Attending" value={summary.attending} />
-              <SummaryCard label="Declined" value={summary.declined} />
-              <SummaryCard label="Expected guests" value={summary.guests} />
+              <SummaryCard label="Total guests" value={summary.guests} />
             </section>
 
             <section className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -312,7 +371,42 @@ export default function AdminDashboard() {
                           <td className="py-4 pr-4 align-top text-oat/85">
                             {rsvp.attending === 'yes' ? 'Attending' : 'Declined'}
                           </td>
-                          <td className="py-4 pr-4 align-top text-oat/85">{rsvp.guests}</td>
+                          <td className="py-4 pr-4 align-top text-oat/85">
+                            {rsvp.attending === 'yes' ? (
+                              <div className="flex w-24 flex-col gap-1">
+                                <input
+                                  type="number"
+                                  min={1}
+                                  max={10}
+                                  value={guestDrafts[rsvp.id] ?? rsvp.guests}
+                                  onChange={(event) =>
+                                    setGuestDrafts((current) => ({
+                                      ...current,
+                                      [rsvp.id]: event.target.value,
+                                    }))
+                                  }
+                                  onBlur={() => void commitGuestCount(rsvp)}
+                                  onKeyDown={(event) => {
+                                    if (event.key === 'Enter') event.currentTarget.blur();
+                                  }}
+                                  disabled={savingGuests[rsvp.id]}
+                                  aria-label={`Guest count for ${rsvp.name}`}
+                                  aria-invalid={Boolean(guestErrors[rsvp.id])}
+                                  className="field w-20 px-2 py-1 text-center text-milk disabled:opacity-50"
+                                />
+                                {savingGuests[rsvp.id] && (
+                                  <span className="text-[0.6rem] text-taupe">Saving...</span>
+                                )}
+                                {guestErrors[rsvp.id] && (
+                                  <span className="text-[0.6rem] text-taupe">
+                                    {guestErrors[rsvp.id]}
+                                  </span>
+                                )}
+                              </div>
+                            ) : (
+                              0
+                            )}
+                          </td>
                           <td className="max-w-md py-4 pr-4 align-top text-oat/85">
                             {rsvp.message || '—'}
                           </td>
